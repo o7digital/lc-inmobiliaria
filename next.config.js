@@ -1,6 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   outputFileTracingRoot: __dirname,
+  bundlePagesRouterDependencies: true,
+  transpilePackages: ['sanitize-html', 'htmlparser2'],
+  experimental: { esmExternals: 'loose' },
   images: {
     remotePatterns: [
       {
