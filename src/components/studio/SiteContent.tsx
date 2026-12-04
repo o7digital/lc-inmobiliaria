@@ -63,8 +63,24 @@ export function CmsImage({
   ...props
 }: ComponentProps<typeof Image> & { contentKey: string }) {
   const image = useImage(contentKey);
+  const original =
+    typeof props.src === "object"
+      ? "default" in props.src
+        ? props.src.default
+        : props.src
+      : undefined;
   return (
-    <Image {...props} src={image || props.src} data-cms-image={contentKey} />
+    <Image
+      {...props}
+      {...(!props.fill
+        ? {
+            width: props.width || original?.width,
+            height: props.height || original?.height,
+          }
+        : {})}
+      src={image || props.src}
+      data-cms-image={contentKey}
+    />
   );
 }
 export function CmsPhoto({

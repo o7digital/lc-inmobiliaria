@@ -6,7 +6,8 @@ const root = homedir() + "/.local/share/lc-inmobiliaria-studio";
 let access: any,
   recordId = "studio-test-" + randomUUID(),
   fileId = "",
-  textId = "";
+  textId = "",
+  imageTextId = "";
 test.beforeAll(async () => {
   if (process.env.STUDIO_ALLOW_CMS_TEST_WRITES !== "1")
     throw new Error(
@@ -19,6 +20,7 @@ test.afterAll(async () => {
     "/items/lc_properties/" + recordId,
     ...(fileId ? ["/files/" + fileId] : []),
     ...(textId ? ["/items/lc_content/" + textId] : []),
+    ...(imageTextId ? ["/items/lc_content/" + imageTextId] : []),
   ])
     await fetch(access.cmsUrl + path, {
       method: "DELETE",
@@ -187,6 +189,33 @@ test("private access, draft/publish lifecycle, media and visual content work in 
     locale: "es",
     value: "",
     revision: updated.revision,
+    action: "reset",
+  });
+  const imageKey = "BLockFeatureFour.image-2";
+  const imageRow = await post("content", {
+    key: imageKey,
+    locale: "es",
+    value: "/api/studio-media/" + p.image,
+    revision: 0,
+    action: "publish",
+  });
+  imageTextId = imageRow.id;
+  await expect
+    .poll(async () => await (await api.get("/")).text(), { timeout: 30000 })
+    .toContain(p.image);
+  const publicPreview = await page.context().newPage();
+  await publicPreview.goto("/");
+  const replacement = publicPreview.locator(
+    'img[data-cms-image="BLockFeatureFour.image-2"]',
+  );
+  await expect(replacement).toHaveAttribute("src", new RegExp(p.image));
+  await expect(replacement).toHaveAttribute("width", /^[1-9][0-9]*$/);
+  await publicPreview.close();
+  await post("content", {
+    key: imageKey,
+    locale: "es",
+    value: "",
+    revision: imageRow.revision,
     action: "reset",
   });
   await page
