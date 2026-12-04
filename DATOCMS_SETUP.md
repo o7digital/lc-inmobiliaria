@@ -1,5 +1,8 @@
 # DatoCMS setup (ES + EN)
 
+> Historical configuration. The active property source is LC Inmobiliaria Studio.
+> See [cms/README.md](cms/README.md) for access, migration and publication.
+
 Projet orienté DatoCMS avec fallback Directus si aucun token n'est fourni.
 
 ## Locales

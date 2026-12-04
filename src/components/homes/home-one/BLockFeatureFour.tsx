@@ -1,4 +1,5 @@
 "use client"
+import { CmsText, CmsImage, CmsBackground } from "@/components/studio/SiteContent";
 import Image from "next/image"
 import { useState, useRef } from "react"
 import { toast } from 'react-toastify'
@@ -139,11 +140,11 @@ const BLockFeatureFour = ({ locale = "es" }: { locale?: SiteLocale }) => {
                            {copy.h3Prefix}
                            <span>
                               {copy.h3Highlight}
-                              <Image src={titleShape} alt="" className="lazy-img" />
+                              <CmsImage contentKey="BLockFeatureFour.image-1" src={titleShape} alt="" className="lazy-img" />
                            </span>
                            {copy.h3Suffix}
                         </h3>
-                        <p className="fs-24 color-dark">{copy.description}</p>
+                        <p className="fs-24 color-dark"><CmsText contentKey={"components.homes.home-one.BLockFeatureFour.1"}>{copy.description}</CmsText></p>
                      </div>
                      <form ref={formRef} onSubmit={handleSubmit} className="me-xl-4">
                         <input 
@@ -177,13 +178,13 @@ const BLockFeatureFour = ({ locale = "es" }: { locale?: SiteLocale }) => {
 
                <div className="col-lg-6 d-flex">
                   <div className="img-gallery position-relative z-1 w-100 h-100 me-lg-5 wow fadeInLeft">
-                     <div className="img-bg" style={{ backgroundImage: `url(/assets/images/media/img_11.jpg)` }}></div>
+                     <CmsBackground contentKey="home.appraisal.photo" className="img-bg" src="/assets/images/media/img_11.jpg" />
                      <div className="card-one">
                         <div className="text text-center z-1">
-                           <h6>{copy.appraisalsFrom}</h6>
-                           <h3>$2900.00</h3>
+                           <h6><CmsText contentKey={"components.homes.home-one.BLockFeatureFour.2"}>{copy.appraisalsFrom}</CmsText></h6>
+                           <h3><CmsText contentKey={"components.homes.home-one.BLockFeatureFour.3"}>$2900.00</CmsText></h3>
                         </div>
-                        <Image src={featureThumb} alt="" className="lazy-img w-100" />
+                        <CmsImage contentKey="BLockFeatureFour.image-2" src={featureThumb} alt="" className="lazy-img w-100" />
                      </div>
                   </div>
                </div>

@@ -1,4 +1,5 @@
 "use client";
+import { CmsText } from "@/components/studio/SiteContent";
 import { SiteLocale } from "@/types/siteLocale";
 
 const ServicesSection = ({ locale = "es" }: { locale?: SiteLocale }) => {
@@ -63,28 +64,28 @@ const ServicesSection = ({ locale = "es" }: { locale?: SiteLocale }) => {
         <div className="row text-center">
           <div className="col-lg-12">
             <div className="title-one mb-50">
-              <h2>{copy.title}</h2>
-              <p>{copy.subtitle}</p>
+              <h2><CmsText contentKey={"components.homes.home-eight.ConsultoriaSection.1"}>{copy.title}</CmsText></h2>
+              <p><CmsText contentKey={"components.homes.home-eight.ConsultoriaSection.2"}>{copy.subtitle}</CmsText></p>
             </div>
           </div>
         </div>
         <div className="row">
           <div className="col-md-4">
             <div className="service-box p-4 bg-white shadow-sm rounded">
-              <h5>{copy.card1Title}</h5>
-              <p>{copy.card1Desc}</p>
+              <h5><CmsText contentKey={"components.homes.home-eight.ConsultoriaSection.3"}>{copy.card1Title}</CmsText></h5>
+              <p><CmsText contentKey={"components.homes.home-eight.ConsultoriaSection.4"}>{copy.card1Desc}</CmsText></p>
             </div>
           </div>
           <div className="col-md-4">
             <div className="service-box p-4 bg-white shadow-sm rounded">
-              <h5>{copy.card2Title}</h5>
-              <p>{copy.card2Desc}</p>
+              <h5><CmsText contentKey={"components.homes.home-eight.ConsultoriaSection.5"}>{copy.card2Title}</CmsText></h5>
+              <p><CmsText contentKey={"components.homes.home-eight.ConsultoriaSection.6"}>{copy.card2Desc}</CmsText></p>
             </div>
           </div>
           <div className="col-md-4">
             <div className="service-box p-4 bg-white shadow-sm rounded">
-              <h5>{copy.card3Title}</h5>
-              <p>{copy.card3Desc}</p>
+              <h5><CmsText contentKey={"components.homes.home-eight.ConsultoriaSection.7"}>{copy.card3Title}</CmsText></h5>
+              <p><CmsText contentKey={"components.homes.home-eight.ConsultoriaSection.8"}>{copy.card3Desc}</CmsText></p>
             </div>
           </div>
         </div>

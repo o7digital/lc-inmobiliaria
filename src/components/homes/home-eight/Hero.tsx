@@ -1,4 +1,5 @@
 "use client"
+import { CmsText, CmsBackground } from "@/components/studio/SiteContent";
 
 import Slider from "react-slick"
 import DropdownOne from "@/components/search-dropdown/home-dropdown/DropdownOne"
@@ -28,13 +29,13 @@ const Hero = ({ locale = "es" }: { locale?: SiteLocale }) => {
     <div className="hero-banner-eight z-1 pt-250 xl-pt-200 lg-pt-150 md-pt-120 pb-250 xl-pb-150 lg-pb-100 md-pb-80 position-relative overflow-hidden">
       <Slider {...sliderSettings} className="hero-slider-one m0">
         <div className="item m0">
-          <div className="hero-img" style={{ backgroundImage: `url(/slider/1.png)` }} />
+          <CmsBackground contentKey="home.hero.image-1" className="hero-img" src="/slider/1.png" />
         </div>
         <div className="item m0">
-          <div className="hero-img" style={{ backgroundImage: `url(/slider/2.png)` }} />
+          <CmsBackground contentKey="home.hero.image-2" className="hero-img" src="/slider/2.png" />
         </div>
         <div className="item m0">
-          <div className="hero-img" style={{ backgroundImage: `url(/slider/3.png)` }} />
+          <CmsBackground contentKey="home.hero.image-3" className="hero-img" src="/slider/3.png" />
         </div>
       </Slider>
 
@@ -49,15 +50,15 @@ const Hero = ({ locale = "es" }: { locale?: SiteLocale }) => {
                   }
                 }
               `}</style>
-              LC INMOBILIARIA
+              <CmsText contentKey="home.hero.title">LC INMOBILIARIA</CmsText>
             </h1>
 
             <p
               className="fs-24 text-white text-center pt-35 lg-pt-25 md-pt-20 wow fadeInUp"
               data-wow-delay="0.1s"
-            >
+            ><CmsText contentKey={"components.homes.home-eight.Hero.1"}>
               {heroSubtitleMap[locale]}
-            </p>
+            </CmsText></p>
           </div>
         </div>
 

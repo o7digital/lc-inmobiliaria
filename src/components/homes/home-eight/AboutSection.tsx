@@ -1,4 +1,5 @@
 "use client";
+import { CmsText } from "@/components/studio/SiteContent";
 import { SiteLocale } from "@/types/siteLocale";
 
 const AboutSection = ({ locale = "es" }: { locale?: SiteLocale }) => {
@@ -83,12 +84,12 @@ const AboutSection = ({ locale = "es" }: { locale?: SiteLocale }) => {
         <div className="row justify-content-center">
           <div className="col-xl-10">
             <div className="title-one text-center mb-40">
-              <h2>{titleMap[locale]}</h2>
-              <p>{descriptionMap[locale]}</p>
+              <h2><CmsText contentKey={"components.homes.home-eight.AboutSection.1"}>{titleMap[locale]}</CmsText></h2>
+              <p><CmsText contentKey={"components.homes.home-eight.AboutSection.2"}>{descriptionMap[locale]}</CmsText></p>
             </div>
             <ul className="list-style-one">
               {bulletMap[locale].map((bullet, index) => (
-                <li key={index}>{bullet}</li>
+                <li key={index}><CmsText contentKey={"components.homes.home-eight.AboutSection.3" + "-" + index}>{bullet}</CmsText></li>
               ))}
             </ul>
           </div>

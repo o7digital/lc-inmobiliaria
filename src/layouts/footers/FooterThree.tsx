@@ -1,4 +1,5 @@
 "use client"
+import { CmsText } from "@/components/studio/SiteContent";
 import Image from "next/image"
 import Link from "next/link"
 import { useState } from "react"
@@ -254,9 +255,9 @@ const FooterThree = ({ locale = "es" }: FooterThreeProps) => {
                </div>
 
                <div className="bottom-footer">
-                  <p className="m0 text-center" style={{ fontSize: "14px" }}>
+                  <p className="m0 text-center" style={{ fontSize: "14px" }}><CmsText contentKey={"layouts.footers.FooterThree.1"}>
                      {copyrightMap[locale]}
-                  </p>
+                  </CmsText></p>
                   {renderFooterCopy()}
                </div>
             </div>

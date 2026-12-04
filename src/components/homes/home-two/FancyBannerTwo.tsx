@@ -1,3 +1,4 @@
+import { CmsText, CmsImage } from "@/components/studio/SiteContent";
 import Image from "next/image"
 import fancyShape from "@/assets/images/shape/shape_30.svg"
 import Link from "next/link"
@@ -21,9 +22,9 @@ const FancyBannerTwo = ({ locale = "es" }: { locale?: SiteLocale }) => {
             <div className="row">
                <div className="col-xl-8 m-auto text-center">
                   <div className="title-one mb-40 lg-mb-20">
-                     <h2 className="font-garamond fs-xl text-white">
+                     <h2 className="font-garamond fs-xl text-white"><CmsText contentKey={"components.homes.home-two.FancyBannerTwo.1"}>
                         {copy.title}
-                     </h2>
+                     </CmsText></h2>
                   </div>
                   <Link href={contactHref} className="btn-nine text-uppercase">
                      <span>{copy.button}</span>
@@ -31,7 +32,7 @@ const FancyBannerTwo = ({ locale = "es" }: { locale?: SiteLocale }) => {
                </div>
             </div>
          </div>
-         <Image src={fancyShape} alt="" className="lazy-img shapes shape_01" />
+         <CmsImage contentKey="FancyBannerTwo.image-1" src={fancyShape} alt="" className="lazy-img shapes shape_01" />
       </div>
    )
 }

@@ -1,0 +1,46 @@
+# LC Inmobiliaria Studio
+
+Studio privé sur `https://lcinmobiliaria.com.mx/studio` ; `/admin` redirige vers le Studio. Le site Next.js reste dans son projet Vercel existant. Les données et photos résident dans le projet Railway dédié `lc-inmobiliaria-cms`, avec Directus 12.6.1, PostgreSQL 18 et deux volumes persistants. Les identifiants non sensibles figurent dans `deployment.json`.
+
+## Utilisation
+
+- **Propiedades** : création, édition, prix et devise, opération, type, localisation, caractéristiques, description avec format, amenidades, photo principale et galerie ordonnée.
+- **Guardar borrador** conserve les changements privés. **Publicar propiedad** publie uniquement la langue sélectionnée. **Retirar del sitio** retire toutes les versions publiques en conservant les brouillons et photos.
+- **Editor visual** : accueil, présentation, services, conseil et contact dans les cinq langues du site. Cliquer sur un texte ou une image pour le modifier, vérifier l'aperçu, enregistrer un brouillon ou publier. Les images du diaporama, le portrait et les photos de présentation sont modifiables. Les gabarits et nouvelles pages restent gérés dans le code.
+- **Biblioteca** : photos JPG, PNG ou WebP de 3 Mo maximum par envoi. Les fichiers sont destinés à être utilisés sur le site ; leurs URL sont publiques. Les nouveaux téléversements ne remplacent jamais un fichier existant.
+- **Mi cuenta** : changement du mot de passe, au moins 14 caractères. La session dure au maximum huit heures.
+
+Les textes publiés sont présents dans le HTML rendu par le serveur. La publication invalide le cache Next.js ; aucune reconstruction manuelle du site n'est nécessaire. Les listes et fiches des biens consultent uniquement la carte `published`. En l'absence de traduction d'un bien, le site affiche l'espagnol.
+
+## Migration du 4 décembre 2026
+
+La migration a récupéré les **7 biens publiés**, leurs versions **es/en** et **100 fichiers image uniques** depuis l'API DatoCMS accessible. Les identifiants, slugs, descriptions, adresses, prix, caractéristiques et ordre des galeries sont conservés. Les types et opérations reprennent l'inférence utilisée par l'ancien site. La devise existante était implicitement MXN ; le Studio permet désormais de la choisir explicitement.
+
+Les médias ont été copiés dans Directus. Le site n'a plus de dépendance active à DatoCMS pour lire les biens ou servir leurs photos. Les brouillons et autres données non accessibles à la clé de livraison DatoCMS ne sont pas inclus. Aucun contenu n'a été supprimé dans DatoCMS ; ses variables historiques sont conservées pour référence.
+
+L'export original, les images originales et le rapport de migration sont dans `~/.local/share/lc-inmobiliaria-studio/`. Le script `migrate-dato.mjs` ajoute uniquement les biens et fichiers absents ; il n'écrase pas les éditions. Ne pas relancer un seed pour recréer une fiche supprimée volontairement sans en vérifier la raison.
+
+## Accès et sécurité
+
+La remise initiale est dans `~/.local/share/lc-inmobiliaria-studio/access.json`, permissions `0600`. Le propriétaire se connecte avec ce compte Directus, puis peut changer le mot de passe dans le Studio. Les variables de bootstrap Railway ne remplacent pas un mot de passe changé dans Directus. Le Studio ne propose pas de réinitialisation par email ; une récupération administrative passe par Directus.
+
+Les jetons d'accès et de renouvellement sont chiffrés dans un cookie HttpOnly, SameSite Strict et Secure en ligne. Les écritures vérifient l'origine et les types autorisés. Les textes sont nettoyés, les signatures d'images sont vérifiées, les sauvegardes refusent une révision déjà dépassée. Les routes privées exigent la session de l'utilisateur ; aucun jeton CMS n'est envoyé au JavaScript.
+
+Le compte technique `LC Website read` dispose uniquement de lecture sur les deux collections du site et les fichiers. Le palier Directus Core impose les champs `*` : le compte technique peut donc lire les cartes de brouillons. Le serveur demande et expose uniquement les champs publiés sur les API publiques. Son jeton reste dans les variables privées Vercel.
+
+Variables Vercel : `STUDIO_CMS_URL`, `STUDIO_READ_TOKEN`, `STUDIO_SESSION_SECRET`. Les secrets ne doivent jamais porter le préfixe `NEXT_PUBLIC_` ni être placés dans Git. Le script de configuration Railway réutilise le fichier d'accès existant ; il n'est pas destiné à recréer un autre projet.
+
+## Développement et livraison
+
+```sh
+npm ci
+npm run test:studio
+npm run dev -- --port 3007
+# Dans un autre terminal, avec le fichier d'accès local présent :
+STUDIO_ALLOW_CMS_TEST_WRITES=1 npm run test:e2e
+npm run build
+```
+
+Les tests Firefox créent des fiches temporaires, vérifient brouillon/publication/retrait, les fichiers, l'éditeur et le mobile, puis suppriment leurs données. Ils utilisent par défaut `localhost:3007`. Ils écrivent dans le CMS configuré du site local : ne pas les lancer quand ce CMS alimente un site public. Le drapeau explicite est requis ; utiliser un CMS isolé après la mise en production.
+
+La livraison se fait depuis la branche de travail : contrôles, commit limité à la tâche, push, puis `vercel deploy --prod --skip-domain`, vérification et `vercel promote` sur le projet existant. Les fichiers `.env*`, exports, captures et identifiants restent hors de Git.

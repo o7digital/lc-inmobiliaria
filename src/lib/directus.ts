@@ -21,7 +21,7 @@ export const buildDirectusAssetUrl = (fileId: string | null | undefined, width: 
   if (!fileId) return "";
   
   // Si l'URL contient déjà cloudinary ou est une URL complète, retourner telle quelle
-  if (typeof fileId === 'string' && (fileId.includes('cloudinary.com') || fileId.startsWith('http'))) {
+  if (typeof fileId === 'string' && (fileId.includes('cloudinary.com') || fileId.startsWith('http') || fileId.startsWith('/api/studio-media/'))) {
     return fileId;
   }
   

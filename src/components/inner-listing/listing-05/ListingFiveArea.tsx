@@ -53,8 +53,8 @@ const ListingFiveArea = ({ locale = "es" }: { locale?: SiteLocale }) => {
       highestPrice: "Precio mayor",
       switchToListView: "Cambiar a vista de lista",
       loading: "Cargando...",
-      loadingProperties: "Cargando propiedades desde DatoCMS...",
-      loadErrorPrefix: "No pudimos cargar DatoCMS",
+      loadingProperties: "Cargando propiedades desde LC Inmobiliaria...",
+      loadErrorPrefix: "No pudimos cargar LC Inmobiliaria",
       loadErrorSuffix: "Intenta recargar la página.",
       property: "Propiedad",
       bed: "rec",
@@ -75,8 +75,8 @@ const ListingFiveArea = ({ locale = "es" }: { locale?: SiteLocale }) => {
       highestPrice: "Highest price",
       switchToListView: "Switch to list view",
       loading: "Loading...",
-      loadingProperties: "Loading properties from DatoCMS...",
-      loadErrorPrefix: "We could not load DatoCMS",
+      loadingProperties: "Loading properties from LC Inmobiliaria...",
+      loadErrorPrefix: "We could not load LC Inmobiliaria",
       loadErrorSuffix: "Please refresh the page.",
       property: "Property",
       bed: "bed",
@@ -97,8 +97,8 @@ const ListingFiveArea = ({ locale = "es" }: { locale?: SiteLocale }) => {
       highestPrice: "Prix le plus eleve",
       switchToListView: "Passer en vue liste",
       loading: "Chargement...",
-      loadingProperties: "Chargement des proprietes depuis DatoCMS...",
-      loadErrorPrefix: "Impossible de charger DatoCMS",
+      loadingProperties: "Chargement des proprietes depuis LC Inmobiliaria...",
+      loadErrorPrefix: "Impossible de charger LC Inmobiliaria",
       loadErrorSuffix: "Veuillez recharger la page.",
       property: "Propriete",
       bed: "ch",
@@ -119,8 +119,8 @@ const ListingFiveArea = ({ locale = "es" }: { locale?: SiteLocale }) => {
       highestPrice: "Prezzo massimo",
       switchToListView: "Passa alla vista elenco",
       loading: "Caricamento...",
-      loadingProperties: "Caricamento immobili da DatoCMS...",
-      loadErrorPrefix: "Impossibile caricare DatoCMS",
+      loadingProperties: "Caricamento immobili da LC Inmobiliaria...",
+      loadErrorPrefix: "Impossibile caricare LC Inmobiliaria",
       loadErrorSuffix: "Ricarica la pagina.",
       property: "Immobile",
       bed: "cam",
@@ -141,8 +141,8 @@ const ListingFiveArea = ({ locale = "es" }: { locale?: SiteLocale }) => {
       highestPrice: "Hoechster Preis",
       switchToListView: "Zur Listenansicht wechseln",
       loading: "Laden...",
-      loadingProperties: "Immobilien werden aus DatoCMS geladen...",
-      loadErrorPrefix: "DatoCMS konnte nicht geladen werden",
+      loadingProperties: "Immobilien werden aus LC Inmobiliaria geladen...",
+      loadErrorPrefix: "LC Inmobiliaria konnte nicht geladen werden",
       loadErrorSuffix: "Bitte Seite neu laden.",
       property: "Immobilie",
       bed: "Zi",
@@ -172,7 +172,7 @@ const ListingFiveArea = ({ locale = "es" }: { locale?: SiteLocale }) => {
     handleTypeChange,
   } = UseShortedProperty({ itemsPerPage, page })
 
-  // === DatoCMS fetch ===
+  // === LC Inmobiliaria fetch ===
   const [datoProps, setDatoProps] = useState<any[]>([])
   const [datoLoading, setDatoLoading] = useState(false)
   const [datoError, setDatoError] = useState<string | null>(null)
@@ -237,30 +237,9 @@ const ListingFiveArea = ({ locale = "es" }: { locale?: SiteLocale }) => {
       try {
         setDatoLoading(true)
         setDatoError(null)
-        const primaryUrl = "/api/directus/properties"
-        const fallbackUrl = "https://lc-inmobiliaria.vercel.app/api/directus/properties"
-
-        const doFetch = async (url: string) => {
-          const res = await fetch(url)
-          if (!res.ok) throw new Error(`HTTP ${res.status}`)
-          return res.json()
-        }
-
-        let data: any[] = []
-        try {
-          data = await doFetch(primaryUrl)
-        } catch (e) {
-          console.warn("Primary fetch failed, trying fallback", e)
-        }
-
-        if (!Array.isArray(data) || data.length === 0) {
-          try {
-            const fallbackData = await doFetch(fallbackUrl)
-            if (Array.isArray(fallbackData)) data = fallbackData
-          } catch (e2) {
-            console.warn("Fallback fetch failed", e2)
-          }
-        }
+        const response = await fetch(`/api/directus/properties?locale=${locale}`)
+        if (!response.ok) throw new Error(`HTTP ${response.status}`)
+        const data = await response.json()
 
         setDatoProps(Array.isArray(data) ? data : [])
       } catch (err) {
@@ -271,7 +250,7 @@ const ListingFiveArea = ({ locale = "es" }: { locale?: SiteLocale }) => {
       }
     }
     fetchDato()
-  }, [])
+  }, [locale])
 
   const normalizeText = (value: string) =>
     value

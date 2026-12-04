@@ -1,3 +1,4 @@
+import { CmsText } from "@/components/studio/SiteContent";
 import Image, { StaticImageData } from "next/image"
 
 import icon_1 from "@/assets/images/icon/icon_76.svg"
@@ -87,8 +88,8 @@ const BLockFeatureOne = ({ locale = "es" }: { locale?: SiteLocale }) => {
       <div className="block-feature-one mt-150 xl-mt-120">
          <div className="container container-large">
             <div className="title-one text-center mb-60 xl-mb-30 lg-mb-20 wow fadeInUp">
-               <h3>{copy.title}</h3>
-               <p className="fs-24">{copy.subtitle}</p>
+               <h3><CmsText contentKey={"components.homes.home-eight.BLockFeatureOne.1"}>{copy.title}</CmsText></h3>
+               <p className="fs-24"><CmsText contentKey={"components.homes.home-eight.BLockFeatureOne.2"}>{copy.subtitle}</CmsText></p>
             </div>
 
             <div className="row gx-xl-5">
@@ -98,8 +99,8 @@ const BLockFeatureOne = ({ locale = "es" }: { locale?: SiteLocale }) => {
                         <div className="icon d-flex align-items-center justify-content-center m-auto tran3s rounded-circle">
                            <Image src={item.icon} alt="" />
                         </div>
-                        <h6 className="fs-20 text-uppercase fw-bold">{item.title}</h6>
-                        <p className="fs-24 ps-xxl-4 pe-xxl-4">{item.desc}</p>
+                        <h6 className="fs-20 text-uppercase fw-bold"><CmsText contentKey={"components.homes.home-eight.BLockFeatureOne.3" + "-" + (item.id ?? item.title ?? "item")}>{item.title}</CmsText></h6>
+                        <p className="fs-24 ps-xxl-4 pe-xxl-4"><CmsText contentKey={"components.homes.home-eight.BLockFeatureOne.4" + "-" + (item.id ?? item.title ?? "item")}>{item.desc}</CmsText></p>
                      </div>
                   </div>
                ))}

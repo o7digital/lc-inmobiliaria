@@ -1,4 +1,5 @@
 "use client"
+import { CmsText } from "@/components/studio/SiteContent";
 import React, { useRef } from "react";
 import emailjs from "@emailjs/browser";
 import { toast } from "react-toastify";
@@ -100,7 +101,7 @@ const ContactForm = ({ locale = "es" }: { locale?: SiteLocale }) => {
 
    return (
       <form ref={form} onSubmit={handleSubmit(sendEmail)}>
-         <h3>{copy.title}</h3>
+         <h3><CmsText contentKey="contact.form-title">{copy.title}</CmsText></h3>
          <div className="messages"></div>
          <div className="row controls">
             <div className="col-12">

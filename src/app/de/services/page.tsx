@@ -1,4 +1,5 @@
 "use client"
+import { CmsText } from "@/components/studio/SiteContent";
 import HeaderFive from "@/layouts/headers/HeaderFive";
 import FooterThree from "@/layouts/footers/FooterThree";
 
@@ -7,18 +8,18 @@ export default function ServicesDe() {
     <>
       <HeaderFive locale="de" />
       <main className="container mx-auto py-16 px-4 pt-200 xl-pt-150 pb-120">
-        <h1 className="text-4xl font-bold mb-8">Dienstleistungen</h1>
+        <h1 className="text-4xl font-bold mb-8"><CmsText contentKey={"app.de.services.page.1"}>Dienstleistungen</CmsText></h1>
 
-        <p className="mb-6">
+        <p className="mb-6"><CmsText contentKey={"app.de.services.page.2"}>
           Bei <strong>LC Inmobiliaria</strong> bieten wir umfassende Loesungen fuer Kauf,
           Verkauf, Vermietung und Investitionen.
-        </p>
+        </CmsText></p>
 
         <ul className="list-disc list-inside space-y-3">
-          <li><strong>Verkauf und Vermietung</strong> von Wohn- und Gewerbeimmobilien.</li>
-          <li><strong>Rechtliche und administrative Beratung</strong> fuer Vertraege und Prozesse.</li>
-          <li><strong>Komplette Abwicklung</strong> von der Suche bis zum Abschluss.</li>
-          <li><strong>Netzwerk vertrauensvoller Partner</strong> fuer mehr Chancen.</li>
+          <li><CmsText contentKey={"app.de.services.page.3"}><strong>Verkauf und Vermietung</strong> von Wohn- und Gewerbeimmobilien.</CmsText></li>
+          <li><CmsText contentKey={"app.de.services.page.4"}><strong>Rechtliche und administrative Beratung</strong> fuer Vertraege und Prozesse.</CmsText></li>
+          <li><CmsText contentKey={"app.de.services.page.5"}><strong>Komplette Abwicklung</strong> von der Suche bis zum Abschluss.</CmsText></li>
+          <li><CmsText contentKey={"app.de.services.page.6"}><strong>Netzwerk vertrauensvoller Partner</strong> fuer mehr Chancen.</CmsText></li>
         </ul>
       </main>
       <FooterThree locale="de" />

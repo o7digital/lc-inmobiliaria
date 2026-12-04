@@ -11,6 +11,8 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
         disallow: [
           '/dashboard/',
+          '/studio',
+          '/admin',
           '/api/',
           '/private/',
         ],
@@ -20,6 +22,8 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
         disallow: [
           '/dashboard/',
+          '/studio',
+          '/admin',
           '/api/',
         ],
       },

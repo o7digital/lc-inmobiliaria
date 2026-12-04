@@ -1,5 +1,8 @@
 This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
+Administration : **[LC Inmobiliaria Studio](https://lcinmobiliaria.com.mx/studio)**.
+Documentation de l'édition visuelle, des biens et de la migration DatoCMS : [cms/README.md](cms/README.md).
+
 ## Getting Started
 
 First, run the development server:

@@ -1,0 +1,191 @@
+"use client";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  ReactNode,
+  ComponentProps,
+} from "react";
+import { usePathname } from "next/navigation";
+import Image from "next/image";
+
+const Content = createContext<Record<string, string>>({});
+export function SiteContent({
+  children,
+  initialValues,
+}: {
+  children: ReactNode;
+  initialValues: Record<string, string>;
+}) {
+  const [values, setValues] = useState<Record<string, string>>(initialValues);
+  useEffect(() => {
+    setValues(initialValues);
+  }, [initialValues]);
+  return (
+    <Content.Provider value={values}>
+      {children}
+      <VisualBridge />
+    </Content.Provider>
+  );
+}
+export function CmsText({
+  contentKey,
+  children,
+}: {
+  contentKey: string;
+  children: ReactNode;
+}) {
+  const values = useContext(Content),
+    path = usePathname();
+  const locale = /^\/(en|fr|it|de)(?:\/|$)/.exec(path || "")?.[1] || "es";
+  const html = values[locale + ":" + contentKey];
+  return html !== undefined ? (
+    <span
+      data-cms-key={contentKey}
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
+  ) : (
+    <span data-cms-key={contentKey}>{children}</span>
+  );
+}
+function useImage(key: string) {
+  const values = useContext(Content),
+    path = usePathname();
+  const locale = /^\/(en|fr|it|de)(?:\/|$)/.exec(path || "")?.[1] || "es";
+  const value = values[locale + ":" + key];
+  return /^\/api\/studio-media\/[a-f\d-]{36}$/.test(value || "")
+    ? value
+    : undefined;
+}
+export function CmsImage({
+  contentKey,
+  ...props
+}: ComponentProps<typeof Image> & { contentKey: string }) {
+  const image = useImage(contentKey);
+  return (
+    <Image {...props} src={image || props.src} data-cms-image={contentKey} />
+  );
+}
+export function CmsPhoto({
+  contentKey,
+  ...props
+}: ComponentProps<"img"> & { contentKey: string }) {
+  const image = useImage(contentKey);
+  return (
+    <img {...props} src={image || props.src} data-cms-image={contentKey} />
+  );
+}
+export function CmsBackground({
+  contentKey,
+  src,
+  ...props
+}: ComponentProps<"div"> & { contentKey: string; src: string }) {
+  const image = useImage(contentKey);
+  return (
+    <div
+      {...props}
+      data-cms-image={contentKey}
+      style={{ ...props.style, backgroundImage: `url(${image || src})` }}
+    />
+  );
+}
+function VisualBridge() {
+  const path = usePathname();
+  useEffect(() => {
+    if (
+      window.parent === window ||
+      !new URLSearchParams(location.search).has("studio-preview")
+    )
+      return;
+    let active = true,
+      cleanup = () => {};
+    fetch("/api/studio/session")
+      .then(async (response) => {
+        if (!response.ok || !active) return;
+        const style = document.createElement("style");
+        style.textContent =
+          "[data-cms-key],[data-cms-image]{cursor:pointer!important;outline:1px dashed #1879b580;outline-offset:3px}[data-cms-key]:hover,[data-cms-image]:hover{outline:2px solid #1879b5}.wow{visibility:visible!important;opacity:1!important;transform:none!important}";
+        document.head.append(style);
+        const field = (el: HTMLElement) => ({
+          key: el.dataset.cmsKey || el.dataset.cmsImage,
+          kind: el.dataset.cmsImage ? "image" : "text",
+          html: el.dataset.cmsImage
+            ? el instanceof HTMLImageElement
+              ? el.src
+              : el.style.backgroundImage.replace(/^url\(["']?|["']?\)$/g, "")
+            : el.innerHTML,
+        });
+        const handler = (event: MouseEvent) => {
+          const target = (event.target as Element).closest(
+            "[data-cms-key],[data-cms-image]",
+          ) as HTMLElement | null;
+          if (target) {
+            event.preventDefault();
+            event.stopPropagation();
+            window.parent.postMessage(
+              { type: "lc-select", ...field(target) },
+              location.origin,
+            );
+          } else if (
+            (event.target as Element).closest("a,button,input,select,form")
+          ) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+        };
+        const message = (event: MessageEvent) => {
+          if (
+            event.origin !== location.origin ||
+            event.source !== window.parent
+          )
+            return;
+          const d = event.data;
+          if (
+            d?.type === "lc-preview" &&
+            typeof d.key === "string" &&
+            typeof d.html === "string"
+          ) {
+            document
+              .querySelectorAll<HTMLElement>("[data-cms-key],[data-cms-image]")
+              .forEach((el) => {
+                if (el.dataset.cmsKey === d.key) el.innerHTML = d.html;
+                else if (
+                  el.dataset.cmsImage === d.key &&
+                  /^\/api\/studio-media\/[a-f\d-]{36}$/.test(d.html)
+                ) {
+                  if (el instanceof HTMLImageElement) {
+                    el.removeAttribute("srcset");
+                    el.src = d.html;
+                  } else el.style.backgroundImage = `url(${d.html})`;
+                }
+              });
+          }
+        };
+        document.addEventListener("click", handler, true);
+        window.addEventListener("message", message);
+        window.parent.postMessage(
+          {
+            type: "lc-ready",
+            fields: Array.from(
+              document.querySelectorAll<HTMLElement>(
+                "[data-cms-key],[data-cms-image]",
+              ),
+            ).map(field),
+          },
+          location.origin,
+        );
+        cleanup = () => {
+          style.remove();
+          document.removeEventListener("click", handler, true);
+          window.removeEventListener("message", message);
+        };
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+      cleanup();
+    };
+  }, [path]);
+  return null;
+}

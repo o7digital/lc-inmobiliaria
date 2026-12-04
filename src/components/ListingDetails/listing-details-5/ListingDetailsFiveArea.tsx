@@ -170,7 +170,7 @@ const ListingDetailsFiveArea = ({ locale = "es" }: { locale?: SiteLocale }) => {
         setLoading(true)
         setError(null)
         setProperty(null)
-        const query = new URLSearchParams()
+        const query = new URLSearchParams({ locale })
         if (slug) query.set("slug", slug)
         if (idParam) query.set("id", idParam)
         const res = await fetch(`/api/directus/properties?${query.toString()}`)
@@ -185,7 +185,7 @@ const ListingDetailsFiveArea = ({ locale = "es" }: { locale?: SiteLocale }) => {
       }
     }
     load()
-  }, [slug, idParam])
+  }, [slug, idParam, locale])
 
   const gallery = useMemo(() => (property ? getGallery(property) : []), [property])
   const mainImage = gallery[0]?.url || "/assets/images/listing/img_large_07.jpg"

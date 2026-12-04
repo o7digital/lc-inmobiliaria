@@ -1,16 +1,16 @@
-'use client'
 import "../styles/index.scss";
-import { Provider } from "react-redux";
-import store from "@/redux/store";
+import Providers from "@/components/studio/Providers";
+import { publishedContent } from "@/lib/studio/content";
 import { OrganizationSchema } from "@/components/common/JsonLdSchema";
 import SEO_CONFIG, { getSocialMediaUrls } from "@/config/seo.config";
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
 
+  const content = await publishedContent();
   const isDev = process.env.NODE_ENV === 'development'
 
   return (
@@ -53,9 +53,7 @@ export default function RootLayout({
       </head>
       <body suppressHydrationWarning={true}>
         <div className="main-page-wrapper">
-          <Provider store={store}>
-            {children}
-          </Provider>
+          <Providers content={content}>{children}</Providers>
         </div>
       </body>
     </html>

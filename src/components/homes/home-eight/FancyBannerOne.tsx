@@ -1,3 +1,4 @@
+import { CmsText, CmsPhoto } from "@/components/studio/SiteContent";
 import { SiteLocale } from "@/types/siteLocale";
 
 const FancyBannerOne = ({ locale = "es" }: { locale?: SiteLocale }) => {
@@ -22,7 +23,7 @@ const FancyBannerOne = ({ locale = "es" }: { locale?: SiteLocale }) => {
             <div className="row align-items-center">
                <div className="col-lg-4">
                   <div className="d-flex align-items-center md-mb-30">
-                     <img
+                     <CmsPhoto contentKey="home.founder.photo"
                         src="/assets/images/agent/lourdes.jpeg"
                         alt="Lourdes Cazares"
                         className="rounded-circle avatar flex-shrink-0"
@@ -30,13 +31,13 @@ const FancyBannerOne = ({ locale = "es" }: { locale?: SiteLocale }) => {
                         aria-hidden="true"
                      />
                      <div className="ps-3 text">
-                        <h6 className="fs-22">Lourdes Cazares</h6>
-                        <span className="fs-20">{roleMap[locale]}</span>
+                        <h6 className="fs-22"><CmsText contentKey={"components.homes.home-eight.FancyBannerOne.1"}>Lourdes Cazares</CmsText></h6>
+                        <span className="fs-20"><CmsText contentKey="home.founder.role">{roleMap[locale]}</CmsText></span>
                      </div>
                   </div>
                </div>
                <div className="col-xxl-7 col-lg-8">
-                  <blockquote>{quoteMap[locale]}</blockquote>
+                  <blockquote><CmsText contentKey="home.founder.quote">{quoteMap[locale]}</CmsText></blockquote>
                </div>
             </div>
          </div>
