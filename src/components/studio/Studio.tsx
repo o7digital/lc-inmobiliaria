@@ -840,8 +840,12 @@ export default function Studio() {
                           <input
                             type="number"
                             min="0"
-                            step={key === "area" ? "0.01" : "1"}
-                            value={Number(property[key as keyof Property])}
+                            step={
+                              key === "area" || key === "landArea"
+                                ? "0.01"
+                                : key === "bathrooms" ? "0.5" : "1"
+                            }
+                            value={Number(property[key as keyof Property] ?? 0)}
                             onChange={(e) =>
                               update(
                                 key as keyof Property,
