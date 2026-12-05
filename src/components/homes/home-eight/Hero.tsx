@@ -56,11 +56,8 @@ const Hero = ({ locale = "es" }: { locale?: SiteLocale }) => {
         <div className="row">
           <div className="col-xl-10 col-lg-11 m-auto">
             <h1 className={`hero-heading text-white text-center ${styles.heading}`}>
-              <CmsText contentKey="home.hero.title">LC INMOBILIARIA</CmsText>
+              <CmsText contentKey="home.hero.title">{t.subtitle}</CmsText>
             </h1>
-            <p className={`text-white text-center ${styles.subtitle}`}>
-              <CmsText contentKey="components.homes.home-eight.Hero.1">{t.subtitle}</CmsText>
-            </p>
           </div>
         </div>
         <div className="row">

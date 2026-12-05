@@ -2,8 +2,7 @@
 .hero::before { background: linear-gradient(180deg, #0a1c1426 0%, #0a1c145c 44%, #081610d9 100%); }
 .hero::after { display: none; }
 .hero :global(.hero-img) { margin-top: 0; }
-.heading { margin: 0; font-family: "EB Garamond", Georgia, serif; font-size: clamp(46px, 7.4vw, 108px) !important; font-weight: 500 !important; line-height: 1.06 !important; letter-spacing: .015em; text-shadow: 0 3px 28px #071d1d55; }
-.subtitle { margin: 22px 0 28px; font-size: clamp(17px, 1.7vw, 24px); line-height: 1.65; text-shadow: 0 2px 16px #071d1d66; }
+.heading { max-width: 1000px; margin: 0 auto 34px; font-family: "EB Garamond", Georgia, serif; font-size: clamp(50px, 5.4vw, 82px) !important; font-weight: 500 !important; line-height: 1.12 !important; letter-spacing: -.015em; text-wrap: balance; text-shadow: 0 3px 28px #071d1d55; }
 .hero .footer { left: 50%; bottom: 24px; display: flex; align-items: center; gap: 32px; width: calc(100% - 80px); max-width: 1240px; transform: translateX(-50%); color: #fff; }
 .caption { display: flex; align-items: center; gap: 12px; max-width: 380px; font-size: 11px; line-height: 1.6; letter-spacing: .025em; }
 .captionLine { width: 25px; height: 1px; flex-shrink: 0; background: #e3c795; }
@@ -23,8 +22,7 @@
 .pause svg { width: 17px; height: 17px; }
 @media (max-width: 767px) {
   .hero { padding-top: 182px; padding-bottom: 135px; }
-  .heading { max-width: 540px; margin: 0 auto !important; font-size: clamp(42px, 10.5vw, 68px) !important; }
-  .subtitle { max-width: 310px; margin: 20px auto 26px; }
+  .heading { max-width: 540px; margin: 0 auto 30px !important; font-size: clamp(36px, 9.7vw, 52px) !important; }
   .hero .footer { bottom: 20px; width: calc(100% - 32px); flex-direction: column; align-items: flex-start; gap: 12px; }
   .hero :global(.layout-one .input-box-one) { padding-top: 4px; padding-bottom: 4px; }
   .hero :global(.layout-one .input-box-one.border-left) { padding-top: 4px; padding-bottom: 4px; }
