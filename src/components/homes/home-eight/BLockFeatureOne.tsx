@@ -10,7 +10,7 @@ interface DataType {
    id: number;
    icon: StaticImageData;
    title: string;
-   desc: JSX.Element;
+   desc: React.ReactNode;
 }
 
 const BLockFeatureOne = ({ locale = "es" }: { locale?: SiteLocale }) => {
@@ -32,6 +32,42 @@ const BLockFeatureOne = ({ locale = "es" }: { locale?: SiteLocale }) => {
             { title: "BUY & RENT PROPERTIES", desc: <>Sell your home faster at the best market price.</> },
             { title: "FAST PROCESS", desc: <>Buy, sell, or rent properties with LC Inmobiliaria.</> },
          ],
+      },
+      pt: {
+        "title": "Encontre a casa perfeita",
+        "subtitle": "Seu parceiro imobiliário de confiança em cada negociação.",
+        "cards": [
+          {
+            "title": "SUPORTE JURÍDICO",
+            "desc": "Orientação jurídica para negociações imobiliárias na Cidade do México e em Naucalpan."
+          },
+          {
+            "title": "COMPRA E ALUGUEL DE IMÓVEIS",
+            "desc": "Venda sua casa com agilidade pelo melhor preço de mercado."
+          },
+          {
+            "title": "PROCESSO ÁGIL",
+            "desc": "Compre, venda ou alugue imóveis com a LC Inmobiliaria."
+          }
+        ]
+      },
+      ru: {
+        "title": "Найдите идеальный дом",
+        "subtitle": "Ваш надёжный партнёр в каждой сделке с недвижимостью.",
+        "cards": [
+          {
+            "title": "ЮРИДИЧЕСКАЯ ПОДДЕРЖКА",
+            "desc": "Юридическое сопровождение сделок с недвижимостью в Мехико и Наукальпане."
+          },
+          {
+            "title": "ПОКУПКА И АРЕНДА НЕДВИЖИМОСТИ",
+            "desc": "Продайте свой дом быстрее по лучшей рыночной цене."
+          },
+          {
+            "title": "БЫСТРОЕ ОФОРМЛЕНИЕ",
+            "desc": "Покупайте, продавайте и арендуйте недвижимость с LC Inmobiliaria."
+          }
+        ]
       },
       fr: {
          title: "Trouvez la maison ideale",

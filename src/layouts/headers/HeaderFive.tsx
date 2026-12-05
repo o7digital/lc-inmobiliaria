@@ -1,5 +1,5 @@
 "use client"
-import NavMenu from "./Menu/NavMenu"
+import NavMenu, { navigationLabels } from "./Menu/NavMenu"
 import Link from "next/link"
 import Image from "next/image"
 import UseSticky from "@/hooks/UseSticky"
@@ -12,6 +12,8 @@ const HeaderFive = ({ style, locale = "es" }: { style?: boolean; locale?: SiteLo
    const loginLabelMap: Record<SiteLocale, string> = {
       es: "Iniciar sesión",
       en: "Login",
+      pt: "Entrar",
+      ru: "Войти",
       fr: "Connexion",
       it: "Accesso",
       de: "Anmelden",
@@ -52,7 +54,7 @@ const HeaderFive = ({ style, locale = "es" }: { style?: boolean; locale?: SiteLo
                      <nav className="navbar navbar-expand-lg p0 order-lg-2">
                         <button className="navbar-toggler d-block d-lg-none" type="button" data-bs-toggle="collapse"
                            data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
-                           aria-label="Toggle navigation">
+                           aria-label={navigationLabels[locale].menu}>
                            <span></span>
                         </button>
                         <div className="collapse navbar-collapse" id="navbarNav">

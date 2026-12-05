@@ -383,7 +383,8 @@
         box-shadow: 0 20px 30px -10px rgb(0, 0, 0, 0.15);
         transform: translateY(0);
     }
-    .navbar .dropdown:hover>.dropdown-menu {
+    .navbar .dropdown:hover>.dropdown-menu,
+    .navbar .dropdown-menu.show {
         opacity: 1;
         visibility: visible;
         transform: translateY(0);

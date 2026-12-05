@@ -14,14 +14,6 @@ interface FormData {
    message: string;
 }
 
-const schema = yup
-   .object({
-      user_name: yup.string().required().label("Name"),
-      user_email: yup.string().required().email().label("Email"),
-      message: yup.string().required().label("Message"),
-   })
-   .required();
-
 const ContactForm = ({ locale = "es" }: { locale?: SiteLocale }) => {
    const copyMap: Record<SiteLocale, { sent: string; title: string; name: string; namePlaceholder: string; email: string; emailPlaceholder: string; messagePlaceholder: string; button: string }> = {
       es: {
@@ -43,6 +35,26 @@ const ContactForm = ({ locale = "es" }: { locale?: SiteLocale }) => {
          emailPlaceholder: "Your Email*",
          messagePlaceholder: "Your message*",
          button: "Send Message",
+      },
+      pt: {
+        "sent": "Mensagem enviada com sucesso",
+        "title": "Enviar mensagem",
+        "name": "Nome*",
+        "namePlaceholder": "Seu nome*",
+        "email": "E-mail*",
+        "emailPlaceholder": "Seu e-mail*",
+        "messagePlaceholder": "Sua mensagem*",
+        "button": "Enviar mensagem"
+      },
+      ru: {
+        "sent": "Сообщение отправлено",
+        "title": "Отправить сообщение",
+        "name": "Имя*",
+        "namePlaceholder": "Ваше имя*",
+        "email": "Электронная почта*",
+        "emailPlaceholder": "Ваша электронная почта*",
+        "messagePlaceholder": "Ваше сообщение*",
+        "button": "Отправить сообщение"
       },
       fr: {
          sent: "Message envoye avec succes",
@@ -76,6 +88,20 @@ const ContactForm = ({ locale = "es" }: { locale?: SiteLocale }) => {
       },
    };
    const copy = copyMap[locale];
+   const validation = {
+      es: { required: "Este campo es obligatorio.", email: "Introduce un correo electrónico válido." },
+      en: { required: "This field is required.", email: "Enter a valid email address." },
+      fr: { required: "Ce champ est obligatoire.", email: "Saisissez une adresse e-mail valide." },
+      it: { required: "Questo campo è obbligatorio.", email: "Inserisci un indirizzo email valido." },
+      de: { required: "Dieses Feld ist erforderlich.", email: "Geben Sie eine gültige E-Mail-Adresse ein." },
+      pt: { required: "Este campo é obrigatório.", email: "Informe um endereço de e-mail válido." },
+      ru: { required: "Обязательное поле.", email: "Введите корректный адрес электронной почты." },
+   }[locale];
+   const schema = yup.object({
+      user_name: yup.string().required(validation.required),
+      user_email: yup.string().required(validation.required).email(validation.email),
+      message: yup.string().required(validation.required),
+   }).required();
    const { register, handleSubmit, reset, formState: { errors }, } = useForm<FormData>({
       resolver: yupResolver(schema),
    });
@@ -106,8 +132,9 @@ const ContactForm = ({ locale = "es" }: { locale?: SiteLocale }) => {
          <div className="row controls">
             <div className="col-12">
                <div className="input-group-meta form-group mb-30">
-                  <label htmlFor="">{copy.name}</label>
+                  <label htmlFor="contact-name">{copy.name}</label>
                   <input
+                     id="contact-name"
                      type="text"
                      {...register("user_name")}
                      name="user_name"
@@ -118,8 +145,9 @@ const ContactForm = ({ locale = "es" }: { locale?: SiteLocale }) => {
             </div>
             <div className="col-12">
                <div className="input-group-meta form-group mb-40">
-                  <label htmlFor="">{copy.email}</label>
+                  <label htmlFor="contact-email">{copy.email}</label>
                   <input
+                     id="contact-email"
                      type="email"
                      {...register("user_email")}
                      placeholder={copy.emailPlaceholder}
@@ -131,6 +159,7 @@ const ContactForm = ({ locale = "es" }: { locale?: SiteLocale }) => {
             <div className="col-12">
                <div className="input-group-meta form-group mb-35">
                   <textarea
+                     aria-label={copy.messagePlaceholder}
                      {...register("message")}
                      placeholder={copy.messagePlaceholder}
                      rows={6}

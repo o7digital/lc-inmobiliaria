@@ -9,6 +9,7 @@ import {
 } from "react";
 import { usePathname } from "next/navigation";
 import Image, { getImageProps } from "next/image";
+import { localeFromPath } from "@/lib/seo/routes";
 
 const Content = createContext<Record<string, string>>({});
 export function SiteContent({
@@ -38,7 +39,7 @@ export function CmsText({
 }) {
   const values = useContext(Content),
     path = usePathname();
-  const locale = /^\/(en|fr|it|de)(?:\/|$)/.exec(path || "")?.[1] || "es";
+  const locale = localeFromPath(path || "");
   const html = values[locale + ":" + contentKey];
   return html !== undefined ? (
     <span
@@ -52,7 +53,7 @@ export function CmsText({
 function useImage(key: string) {
   const values = useContext(Content),
     path = usePathname();
-  const locale = /^\/(en|fr|it|de)(?:\/|$)/.exec(path || "")?.[1] || "es";
+  const locale = localeFromPath(path || "");
   const value = values[locale + ":" + key];
   return /^\/api\/studio-media\/[a-f\d-]{36}$/.test(value || "")
     ? value
@@ -103,6 +104,7 @@ export function CmsBackground({ contentKey, src, priority = false, ...props }: C
 function VisualBridge() {
   const path = usePathname();
   useEffect(() => {
+    document.documentElement.lang = localeFromPath(path || "/");
     if (
       window.parent === window ||
       !new URLSearchParams(location.search).has("studio-preview")

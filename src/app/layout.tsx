@@ -7,6 +7,7 @@ import SEO_CONFIG, { getSocialMediaUrls } from "@/config/seo.config";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { SITE_URL } from "@/lib/seo/routes";
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
 export const metadata: Metadata = { ...pageMetadata("home"), metadataBase: new URL(SITE_URL), icons: { icon: "/favicon.svg" } };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0D1A1C" };
 
@@ -16,11 +17,12 @@ export default async function RootLayout({
   children: React.ReactNode
 }) {
 
-  const content = await publishedContent();
+  const [content, requestHeaders] = await Promise.all([publishedContent(), headers()]);
+  const locale = requestHeaders.get("x-lc-locale") || "es";
   const isDev = process.env.NODE_ENV === 'development'
 
   return (
-    <html lang="es" suppressHydrationWarning={isDev}>
+    <html lang={locale} suppressHydrationWarning={isDev}>
       <head>
         {/* Schema.org JSON-LD pour l'organisation */}
         <OrganizationSchema

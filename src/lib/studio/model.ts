@@ -1,6 +1,7 @@
 import sanitizeHtml from "sanitize-html";
+import { siteLocales } from "@/types/siteLocale";
 
-export const locales = ["es", "en", "fr", "it", "de"] as const;
+export const locales = siteLocales;
 export type Locale = (typeof locales)[number];
 export const cleanHtml = (value: string) =>
   sanitizeHtml(value, {

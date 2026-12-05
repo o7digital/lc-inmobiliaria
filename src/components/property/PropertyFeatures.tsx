@@ -13,6 +13,40 @@ type FeatureData = {
 const labels: Record<SiteLocale, { heading: string; bed: [string, string]; bath: [string, string]; parking: [string, string]; construction: string; land: string }> = {
   es: { heading: "Características", bed: ["Recámara", "Recámaras"], bath: ["Baño", "Baños"], parking: ["Estacionamiento", "Estacionamientos"], construction: "Construcción", land: "Terreno" },
   en: { heading: "Property features", bed: ["Bedroom", "Bedrooms"], bath: ["Bathroom", "Bathrooms"], parking: ["Parking space", "Parking spaces"], construction: "Built area", land: "Land area" },
+  pt: {
+    "heading": "Características do imóvel",
+    "bed": [
+      "Quarto",
+      "Quartos"
+    ],
+    "bath": [
+      "Banheiro",
+      "Banheiros"
+    ],
+    "parking": [
+      "Vaga de garagem",
+      "Vagas de garagem"
+    ],
+    "construction": "Área construída",
+    "land": "Área do terreno"
+  },
+  ru: {
+    "heading": "Характеристики объекта",
+    "bed": [
+      "Спальня",
+      "Спальни"
+    ],
+    "bath": [
+      "Санузел",
+      "Санузлы"
+    ],
+    "parking": [
+      "Парковочное место",
+      "Парковочные места"
+    ],
+    "construction": "Площадь постройки",
+    "land": "Площадь участка"
+  },
   fr: { heading: "Caractéristiques", bed: ["Chambre", "Chambres"], bath: ["Salle de bain", "Salles de bain"], parking: ["Stationnement", "Stationnements"], construction: "Construction", land: "Terrain" },
   it: { heading: "Caratteristiche", bed: ["Camera", "Camere"], bath: ["Bagno", "Bagni"], parking: ["Posto auto", "Posti auto"], construction: "Superficie costruita", land: "Terreno" },
   de: { heading: "Eigenschaften", bed: ["Schlafzimmer", "Schlafzimmer"], bath: ["Badezimmer", "Badezimmer"], parking: ["Stellplatz", "Stellplätze"], construction: "Wohnfläche", land: "Grundstück" },

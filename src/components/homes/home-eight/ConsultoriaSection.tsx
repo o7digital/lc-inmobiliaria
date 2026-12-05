@@ -25,6 +25,26 @@ const ServicesSection = ({ locale = "es" }: { locale?: SiteLocale }) => {
       card3Title: "🤝 Partnerships",
       card3Desc: "Collaboration with trusted professionals.",
     },
+    pt: {
+      "title": "Serviços",
+      "subtitle": "Soluções completas para investir, comprar, vender ou alugar imóveis.",
+      "card1Title": "🏠 Vendas e aluguéis",
+      "card1Desc": "Imóveis residenciais e comerciais.",
+      "card2Title": "📑 Orientação jurídica",
+      "card2Desc": "Contratos, escrituras e procedimentos legais.",
+      "card3Title": "🤝 Parcerias",
+      "card3Desc": "Colaboração com profissionais de confiança."
+    },
+    ru: {
+      "title": "Услуги",
+      "subtitle": "Комплексные решения для инвестиций, покупки, продажи и аренды недвижимости.",
+      "card1Title": "🏠 Продажа и аренда",
+      "card1Desc": "Жилая и коммерческая недвижимость.",
+      "card2Title": "📑 Юридическое сопровождение",
+      "card2Desc": "Договоры, правоустанавливающие документы и юридические процедуры.",
+      "card3Title": "🤝 Партнёрство",
+      "card3Desc": "Сотрудничество с надёжными специалистами."
+    },
     fr: {
       title: "Services",
       subtitle: "Solutions completes pour investir, acheter, vendre ou louer.",

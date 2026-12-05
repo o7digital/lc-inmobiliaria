@@ -48,6 +48,38 @@ const BLockFeatureFour = ({ locale = "es" }: { locale?: SiteLocale }) => {
          contactLink: "contact us.",
          appraisalsFrom: "Appraisals from:",
       },
+      pt: {
+        "invalidEmail": "Informe um endereço de e-mail válido",
+        "success": "Obrigado! Recebemos seus dados. Entraremos em contato em breve.",
+        "error": "Ocorreu um erro. Tente novamente.",
+        "upperTitle": "AVALIAÇÕES",
+        "h3Prefix": "Uma ",
+        "h3Highlight": "avaliação",
+        "h3Suffix": " para seu imóvel.",
+        "description": "Avalie seu imóvel e entre no mercado imobiliário com confiança.",
+        "hiddenMessage": "Solicitação de avaliação de imóvel",
+        "hiddenName": "Cliente interessado em avaliação",
+        "button": "Começar",
+        "contactPrefix": "*Para informações precisas, ",
+        "contactLink": "entre em contato.",
+        "appraisalsFrom": "Avaliações a partir de:"
+      },
+      ru: {
+        "invalidEmail": "Введите корректный адрес электронной почты",
+        "success": "Спасибо! Мы получили ваши данные и скоро свяжемся с вами.",
+        "error": "Произошла ошибка. Попробуйте ещё раз.",
+        "upperTitle": "ОЦЕНКА НЕДВИЖИМОСТИ",
+        "h3Prefix": "Профессиональная ",
+        "h3Highlight": "оценка",
+        "h3Suffix": " вашей недвижимости.",
+        "description": "Оцените свою недвижимость и уверенно выходите на рынок.",
+        "hiddenMessage": "Запрос оценки недвижимости",
+        "hiddenName": "Клиент, заинтересованный в оценке",
+        "button": "Начать",
+        "contactPrefix": "*Для получения точной информации ",
+        "contactLink": "свяжитесь с нами.",
+        "appraisalsFrom": "Оценка от:"
+      },
       fr: {
          invalidEmail: "Veuillez saisir une adresse e-mail valide",
          success: "Merci ! Nous avons bien recu vos informations.",
@@ -150,7 +182,7 @@ const BLockFeatureFour = ({ locale = "es" }: { locale?: SiteLocale }) => {
                         <input 
                            type="email" 
                            name="user_email"
-                           placeholder="Your Email Address..." 
+                           placeholder={{ es: "Tu correo electrónico…", en: "Your email address…", fr: "Votre adresse e-mail…", it: "Il tuo indirizzo email…", de: "Ihre E-Mail-Adresse…", pt: "Seu endereço de e-mail…", ru: "Ваша электронная почта…" }[locale]}
                            value={email}
                            onChange={(e) => setEmail(e.target.value)}
                            required

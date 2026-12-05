@@ -6,7 +6,7 @@ Studio privé sur `https://lcinmobiliaria.com.mx/studio` ; `/admin` redirige ver
 
 - **Propiedades** : création, édition, prix et devise, opération, type, localisation, caractéristiques, description avec format, amenidades, photo principale et galerie ordonnée.
 - **Guardar borrador** conserve les changements privés. **Publicar propiedad** publie uniquement la langue sélectionnée. **Retirar del sitio** retire toutes les versions publiques en conservant les brouillons et photos.
-- **Editor visual** : accueil, présentation, services, conseil et contact dans les cinq langues du site. Cliquer sur un texte ou une image pour le modifier, vérifier l'aperçu, enregistrer un brouillon ou publier. Les images du diaporama, le portrait et les photos de présentation sont modifiables. Les gabarits et nouvelles pages restent gérés dans le code.
+- **Editor visual** : accueil, présentation, services, conseil et contact dans les sept langues du site. Cliquer sur un texte ou une image pour le modifier, vérifier l'aperçu, enregistrer un brouillon ou publier. Les images du diaporama, le portrait et les photos de présentation sont modifiables. Les gabarits et nouvelles pages restent gérés dans le code.
 - **Biblioteca** : photos JPG, PNG ou WebP de 3 Mo maximum par envoi. Les fichiers sont destinés à être utilisés sur le site ; leurs URL sont publiques. Les nouveaux téléversements ne remplacent jamais un fichier existant.
 - **Mi cuenta** : changement du mot de passe, au moins 14 caractères. La session dure au maximum huit heures.
 
@@ -35,6 +35,14 @@ Les versions espagnole et anglaise reprennent les caractéristiques disponibles.
 À la demande du propriétaire, la maison de plain-pied de Jardines de San Mateo est à nouveau publiée en espagnol et en anglais. La fiche existante `MFzP4nhxSzKLbVvXNMh0zA` et son slug `casa-en-venta-san-mateo` sont conservés. Le prix est **7 000 000 MXN** ; les caractéristiques sont **448 m² de terrain**, **326 m² de construction**, **4 chambres**, **4 salles de bains complètes et 1 WC séparé** (`bathrooms: 4.5`), et **6 stationnements**. Les visites utilisent le numéro **55 4190 1756**.
 
 Les **22 photos originales** de l'archive WhatsApp fournie le 5 décembre sont dans Directus et disponibles dans le Studio. Le jardin sert de photo principale et la galerie contient les 22 vues, sans doublon à l'affichage. Les autres fiches restent inchangées. Les exports avant/après, le manifeste des photos avec leurs empreintes SHA-256 et les vérifications sont conservés dans `~/.local/share/lc-inmobiliaria-studio/jardines-san-mateo-2026-12-05/`, hors de Git. Ne pas réimporter en écrasant une édition ultérieure du Studio.
+
+## Site en sept langues — 5 décembre 2026
+
+Le site propose l'espagnol (`/`), l'anglais (`/en`), le français (`/fr`), l'italien (`/it`), l'allemand (`/de`), le portugais (`/pt`) et le russe (`/ru`). Le même catalogue, les mêmes photos et le même Studio alimentent toutes les versions. Le menu de langues conserve la page ou le bien consulté ; il utilise les variantes publiées lorsqu'elles existent. L'éditeur visuel et les fiches du Studio permettent de choisir chacune de ces sept langues.
+
+Les sept annonces publiées disposent de leurs titres, descriptions et équipements dans les sept langues : 35 traductions ont été ajoutées aux versions espagnoles et anglaises. Les prix, devises, surfaces, identifiants, slugs et galeries sont conservés. Les brouillons retirés du site n'ont pas été publiés. Les exports avant/après et les traductions validées sont dans `~/.local/share/lc-inmobiliaria-studio/seven-languages-2026-12-05/`, hors de Git. Ne pas réimporter en écrasant des éditions ultérieures du Studio.
+
+Les pages et fiches rendent leur langue dans le HTML initial, avec des métadonnées et liens `hreflang` propres. Les nouvelles pages portugaises et russes reprennent l'accueil, le catalogue, les fiches, la présentation, les services, le conseil, le contact et les politiques du site existant.
 
 ## Accès et sécurité
 

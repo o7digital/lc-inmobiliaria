@@ -5,6 +5,8 @@ const FancyBannerOne = ({ locale = "es" }: { locale?: SiteLocale }) => {
    const roleMap: Record<SiteLocale, string> = {
       es: "Fundadora y CEO de LC Inmobiliaria",
       en: "Founder and CEO of LC Inmobiliaria",
+      pt: "Fundadora e diretora da LC Inmobiliaria",
+      ru: "Основатель и руководитель LC Inmobiliaria",
       fr: "Fondatrice et CEO de LC Inmobiliaria",
       it: "Fondatrice e CEO di LC Inmobiliaria",
       de: "Gruenderin und CEO von LC Inmobiliaria",
@@ -12,6 +14,8 @@ const FancyBannerOne = ({ locale = "es" }: { locale?: SiteLocale }) => {
    const quoteMap: Record<SiteLocale, string> = {
       es: "\"Seguimos un proceso para ofrecer a nuestros inversionistas las mejores oportunidades.\"",
       en: "\"We follow a clear process to offer our investors the best opportunities.\"",
+      pt: "\"Seguimos um processo claro para oferecer as melhores oportunidades aos nossos investidores.\"",
+      ru: "«Мы придерживаемся прозрачного процесса, чтобы предлагать нашим инвесторам лучшие возможности».",
       fr: "\"Nous suivons une methode claire pour offrir les meilleures opportunites aux investisseurs.\"",
       it: "\"Seguiamo un processo chiaro per offrire le migliori opportunita ai nostri investitori.\"",
       de: "\"Wir folgen einem klaren Prozess, um Investoren die besten Chancen zu bieten.\"",

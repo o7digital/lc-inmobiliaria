@@ -1,5 +1,5 @@
 "use client"
-import NavMenu from "./Menu/NavMenu"
+import NavMenu, { navigationLabels } from "./Menu/NavMenu"
 import Link from "next/link"
 import Image from "next/image"
 import { useEffect, useRef, useState } from "react"
@@ -16,6 +16,7 @@ const HeaderTwo = ({ style_1, style_2, locale = "es" }: { style_1?: boolean; sty
    const [offCanvas, setOffCanvas] = useState<boolean>(false);
    const [isSearch, setIsSearch] = useState<boolean>(false);
    const [hideOnScrollDown, setHideOnScrollDown] = useState(false);
+   const [navigationOpen, setNavigationOpen] = useState(false);
    const lastScrollY = useRef(0);
    const homeHref = getLocalePrefix(locale) || "/";
 
@@ -43,7 +44,7 @@ const HeaderTwo = ({ style_1, style_2, locale = "es" }: { style_1?: boolean; sty
    return (
       <>
          <div
-            className={`theme-main-menu menu-overlay sticky-menu ${style_2 ? "menu-style-four" : style_1 ? "menu-style-three" : "menu-style-two"} ${sticky ? "fixed" : ""} ${sticky && hideOnScrollDown ? "header-two-hidden" : ""}`}
+            className={`theme-main-menu menu-overlay sticky-menu ${style_2 ? "menu-style-four" : style_1 ? "menu-style-three" : "menu-style-two"} ${sticky ? "fixed" : ""} ${sticky && hideOnScrollDown && !navigationOpen ? "header-two-hidden" : ""}`}
          >
             <div className={`inner-content ${style_2 ? "gap-two" : "gap-one"}`}>
                <div className="top-header position-relative">
@@ -93,11 +94,11 @@ const HeaderTwo = ({ style_1, style_2, locale = "es" }: { style_1?: boolean; sty
                      <nav className="navbar navbar-expand-lg p0 ms-lg-5 order-lg-2">
                         <button className="navbar-toggler d-block d-lg-none" type="button" data-bs-toggle="collapse"
                            data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
-                           aria-label="Toggle navigation">
+                           aria-label={navigationLabels[locale].menu}>
                            <span></span>
                         </button>
                         <div className={`collapse navbar-collapse ${style_2 ? "ms-xl-5" : ""}`} id="navbarNav">
-                           <NavMenu locale={locale} />
+                           <NavMenu locale={locale} onMenuOpenChange={setNavigationOpen} />
                         </div>
                      </nav>
                   </div>

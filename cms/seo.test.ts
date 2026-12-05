@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { pageMetadata } from "../src/lib/seo/metadata";
-import { absoluteUrl, isPublicPage, languageAlternates, propertyPath, pagePaths, siteLocales, PageKey } from "../src/lib/seo/routes";
+import { absoluteUrl, isPublicPage, languageAlternates, propertyPath, pagePaths, siteLocales, PageKey, localeFromPath, languagePath } from "../src/lib/seo/routes";
 import { propertyMetadata, propertySchema, jsonLd } from "../src/lib/seo/property";
 import { emptyProperty, publicProperty } from "../src/lib/studio/model";
 
@@ -52,4 +52,32 @@ test("JSON-LD safely serializes CMS text containing a closing script tag", () =>
 test("all public information pages have distinct SEO titles", () => {
   const titles = siteLocales.flatMap(locale => (Object.keys(pagePaths) as PageKey[]).map(page => (pageMetadata(page, locale).title as { absolute: string }).absolute));
   assert.equal(new Set(titles).size, titles.length);
+});
+
+test("all seven languages preserve the current page and property when switching", () => {
+  assert.equal(siteLocales.length, 7);
+  for (const locale of siteLocales) {
+    for (const paths of Object.values(pagePaths)) {
+      assert.equal(isPublicPage(paths[locale]), true);
+      assert.equal(localeFromPath(paths[locale]), locale);
+      for (const target of siteLocales) assert.equal(languagePath(paths[locale], target), paths[target]);
+    }
+    for (const target of siteLocales) {
+      assert.equal(languagePath(propertyPath("casa-en-venta-san-mateo", locale), target), propertyPath("casa-en-venta-san-mateo", target));
+    }
+  }
+  assert.equal(localeFromPath("/depot"), "es");
+  assert.equal(localeFromPath("/products"), "es");
+  assert.equal(languagePath("/studio", "ru"), "/ru");
+});
+
+test("Portuguese and Russian property metadata index translated content independently", () => {
+  const variants = { es: property, pt: { ...property, Title: "Casa à venda", Descripcion: "<p>Casa com jardim.</p>" }, ru: { ...property, Title: "Дом на продажу", Descripcion: "<p>Дом с садом.</p>" } };
+  for (const locale of ["pt", "ru"] as const) {
+    const meta = propertyMetadata(variants[locale], locale, variants);
+    assert.equal(meta.alternates?.canonical, absoluteUrl(propertyPath(property.Slug, locale)));
+    assert.equal(meta.alternates?.languages?.[locale], absoluteUrl(propertyPath(property.Slug, locale)));
+    assert.match(String(meta.description), locale === "pt" ? /jardim/ : /садом/);
+    assert.equal(isPublicPage(propertyPath(property.Slug, locale)), true);
+  }
 });

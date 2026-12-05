@@ -85,6 +85,34 @@ const DropdownOne = ({
    const amenitiesMap: Record<SiteLocale, string[]> = {
       es: ammenities_es,
       en: ammenities_en,
+      pt: [
+        "Ar-condicionado e aquecimento",
+        "Garagens",
+        "Jardim",
+        "Acesso adaptado",
+        "Piscina",
+        "Estacionamento",
+        "Wi-Fi",
+        "Aceita animais",
+        "Pé-direito",
+        "Lareira",
+        "Área de lazer infantil",
+        "Elevador"
+      ],
+      ru: [
+        "Кондиционер и отопление",
+        "Гаражи",
+        "Сад",
+        "Безбарьерный доступ",
+        "Бассейн",
+        "Парковка",
+        "Wi-Fi",
+        "Можно с животными",
+        "Высота потолков",
+        "Камин",
+        "Детская площадка",
+        "Лифт"
+      ],
       fr: ammenities_fr,
       it: ammenities_it,
       de: ammenities_de,
@@ -112,6 +140,82 @@ const DropdownOne = ({
          { value: "rent-offices", text: "Rent Offices" },
          { value: "buy-land", text: "Buy Land" },
          { value: "sell-land", text: "Sell Land" },
+      ],
+      pt: [
+        {
+          "value": "",
+          "text": "Todas as categorias"
+        },
+        {
+          "value": "buy-apartments",
+          "text": "Comprar apartamentos"
+        },
+        {
+          "value": "rent-apartments",
+          "text": "Alugar apartamentos"
+        },
+        {
+          "value": "buy-houses",
+          "text": "Comprar casas"
+        },
+        {
+          "value": "rent-houses",
+          "text": "Alugar casas"
+        },
+        {
+          "value": "buy-offices",
+          "text": "Comprar escritórios"
+        },
+        {
+          "value": "rent-offices",
+          "text": "Alugar escritórios"
+        },
+        {
+          "value": "buy-land",
+          "text": "Comprar terrenos"
+        },
+        {
+          "value": "sell-land",
+          "text": "Vender terrenos"
+        }
+      ],
+      ru: [
+        {
+          "value": "",
+          "text": "Все категории"
+        },
+        {
+          "value": "buy-apartments",
+          "text": "Купить квартиру"
+        },
+        {
+          "value": "rent-apartments",
+          "text": "Снять квартиру"
+        },
+        {
+          "value": "buy-houses",
+          "text": "Купить дом"
+        },
+        {
+          "value": "rent-houses",
+          "text": "Снять дом"
+        },
+        {
+          "value": "buy-offices",
+          "text": "Купить офис"
+        },
+        {
+          "value": "rent-offices",
+          "text": "Снять офис"
+        },
+        {
+          "value": "buy-land",
+          "text": "Купить участок"
+        },
+        {
+          "value": "sell-land",
+          "text": "Продать участок"
+        }
       ],
       fr: [
          { value: "", text: "Toutes les categories" },
@@ -150,6 +254,38 @@ const DropdownOne = ({
    const labelsMap: Record<SiteLocale, { looking: string; keyword: string; keywordPlaceholder: string; location: string; allLocations: string; bedrooms: string; bathrooms: string; amenities: string; priceRange: string; min: string; max: string; search: string; reset: string; save: string }> = {
       es: { looking: "Estoy buscando...", keyword: "Palabra clave", keywordPlaceholder: "comprar, casa, loft, departamento", location: "Ubicación", allLocations: "Todas las ubicaciones", bedrooms: "Recámaras", bathrooms: "Baños", amenities: "Amenidades", priceRange: "Rango de precio", min: "Mín", max: "Máx", search: "Buscar", reset: "Reiniciar filtros", save: "Guardar búsqueda" },
       en: { looking: "I'm looking for...", keyword: "Keyword", keywordPlaceholder: "buy, home, loft, apartment", location: "Location", allLocations: "All locations", bedrooms: "Bedrooms", bathrooms: "Bathrooms", amenities: "Amenities", priceRange: "Price range", min: "Min", max: "Max", search: "Search", reset: "Reset filters", save: "Save search" },
+      pt: {
+        "looking": "Estou procurando...",
+        "keyword": "Palavra-chave",
+        "keywordPlaceholder": "comprar, casa, loft, apartamento",
+        "location": "Localização",
+        "allLocations": "Todas as localizações",
+        "bedrooms": "Quartos",
+        "bathrooms": "Banheiros",
+        "amenities": "Comodidades",
+        "priceRange": "Faixa de preço",
+        "min": "Mín.",
+        "max": "Máx.",
+        "search": "Buscar",
+        "reset": "Limpar filtros",
+        "save": "Salvar busca"
+      },
+      ru: {
+        "looking": "Я ищу...",
+        "keyword": "Ключевое слово",
+        "keywordPlaceholder": "купить, дом, лофт, квартира",
+        "location": "Расположение",
+        "allLocations": "Все районы",
+        "bedrooms": "Спальни",
+        "bathrooms": "Санузлы",
+        "amenities": "Удобства",
+        "priceRange": "Диапазон цен",
+        "min": "Мин.",
+        "max": "Макс.",
+        "search": "Найти",
+        "reset": "Сбросить фильтры",
+        "save": "Сохранить поиск"
+      },
       fr: { looking: "Je recherche...", keyword: "Mot-cle", keywordPlaceholder: "achat, maison, loft, appartement", location: "Localisation", allLocations: "Toutes les zones", bedrooms: "Chambres", bathrooms: "Salles de bain", amenities: "Equipements", priceRange: "Plage de prix", min: "Min", max: "Max", search: "Rechercher", reset: "Reinitialiser", save: "Sauvegarder la recherche" },
       it: { looking: "Sto cercando...", keyword: "Parola chiave", keywordPlaceholder: "acquisto, casa, loft, appartamento", location: "Localita", allLocations: "Tutte le localita", bedrooms: "Camere", bathrooms: "Bagni", amenities: "Servizi", priceRange: "Fascia di prezzo", min: "Min", max: "Max", search: "Cerca", reset: "Reimposta filtri", save: "Salva ricerca" },
       de: { looking: "Ich suche...", keyword: "Stichwort", keywordPlaceholder: "kauf, haus, loft, wohnung", location: "Standort", allLocations: "Alle Standorte", bedrooms: "Schlafzimmer", bathrooms: "Badezimmer", amenities: "Ausstattung", priceRange: "Preisspanne", min: "Min", max: "Max", search: "Suchen", reset: "Filter zurucksetzen", save: "Suche speichern" },

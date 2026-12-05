@@ -7,12 +7,14 @@ const AboutSection = ({ locale = "es" }: { locale?: SiteLocale }) => {
   const titleMap: Record<SiteLocale, string> = {
     es: "Quiénes Somos",
     en: "About Us",
+    pt: "Sobre nós",
+    ru: "О нас",
     fr: "A Propos",
     it: "Chi Siamo",
     de: "Uber Uns",
   };
 
-  const descriptionMap: Record<SiteLocale, JSX.Element> = {
+  const descriptionMap: Record<SiteLocale, React.ReactNode> = {
     es: (
       <>
         En <strong>LC Inmobiliaria</strong> ofrecemos un servicio basado en la confianza, la experiencia y la transparencia. Nuestra fundadora,
@@ -25,6 +27,8 @@ const AboutSection = ({ locale = "es" }: { locale?: SiteLocale }) => {
         <strong> Ma. de Lourdes Cazares Arce</strong>, has more than 20 years of experience in the real estate sector.
       </>
     ),
+    pt: "Na LC Inmobiliaria, oferecemos um serviço baseado na confiança, na experiência e na transparência. Nossa fundadora, Ma. de Lourdes Cázares Arce, tem mais de 20 anos de experiência no setor imobiliário.",
+    ru: "В LC Inmobiliaria мы строим свою работу на доверии, опыте и прозрачности. Основатель агентства Ma. de Lourdes Cázares Arce имеет более 20 лет опыта в сфере недвижимости.",
     fr: (
       <>
         Chez <strong>LC Inmobiliaria</strong>, nous offrons un service base sur la confiance, l'experience et la transparence. Notre fondatrice,
@@ -57,6 +61,18 @@ const AboutSection = ({ locale = "es" }: { locale?: SiteLocale }) => {
       "Clear and transparent processes",
       "More than 20 years of proven experience",
       "Successful results for our clients",
+    ],
+    pt: [
+      "Confiança e acompanhamento próximo em cada negociação",
+      "Processos claros e transparentes",
+      "Mais de 20 anos de experiência comprovada",
+      "Resultados positivos para nossos clientes"
+    ],
+    ru: [
+      "Доверие и поддержка на каждом этапе сделки",
+      "Понятные и прозрачные процедуры",
+      "Более 20 лет подтверждённого опыта",
+      "Успешные результаты для наших клиентов"
     ],
     fr: [
       "Confiance et accompagnement dans chaque transaction",

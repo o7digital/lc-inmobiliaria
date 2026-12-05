@@ -19,7 +19,9 @@ export function propertyMetadata(property: PublicProperty, locale: SiteLocale, v
   const images = property.Image ? [{ url: absoluteUrl(property.Image), alt: property.Title }] : [{ url: absoluteUrl("/og/lc-inmobiliaria.jpg"), width: 1200, height: 630, alt: SITE_NAME }];
   return { title: { absolute: title }, description,
     alternates: { canonical: url, languages: Object.fromEntries([...available.map(language => [languageTags[language], absoluteUrl(propertyPath(variants[language]!.Slug, language))]), ["x-default", absoluteUrl(propertyPath(variants.es?.Slug || variants[canonicalLocale]?.Slug || property.Slug, available.includes("es") ? "es" : canonicalLocale))]]) },
-    openGraph: { type: "website", url, title, description, siteName: SITE_NAME, locale: { es: "es_MX", en: "en_US", fr: "fr_FR", it: "it_IT", de: "de_DE" }[canonicalLocale], images },
+    openGraph: { type: "website", url, title, description, siteName: SITE_NAME, locale: { es: "es_MX", en: "en_US",
+    pt: "pt_BR",
+    ru: "ru_RU", fr: "fr_FR", it: "it_IT", de: "de_DE" }[canonicalLocale], images },
     twitter: { card: "summary_large_image", title, description, images: images.map(image => image.url) },
   };
 }
@@ -40,7 +42,7 @@ export function propertySchema(property: PublicProperty, locale: SiteLocale) {
         },
         ...(property.Price > 0 ? { offers: { "@type": "Offer", url, price: property.Price, priceCurrency: property.Currency[0], businessFunction: property.Operation_type[0] === "renta" ? "http://purl.org/goodrelations/v1#LeaseOut" : "http://purl.org/goodrelations/v1#Sell" } } : {}),
       },
-      { "@type": "BreadcrumbList", "@id": url + "#breadcrumb", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: absoluteUrl(locale === "es" ? "/" : "/" + locale) }, { "@type": "ListItem", position: 2, name: locale === "es" ? "Propiedades" : "Properties", item: absoluteUrl(cataloguePath(locale)) }, { "@type": "ListItem", position: 3, name: property.Title, item: url }] },
+      { "@type": "BreadcrumbList", "@id": url + "#breadcrumb", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: absoluteUrl(locale === "es" ? "/" : "/" + locale) }, { "@type": "ListItem", position: 2, name: { es: "Propiedades", en: "Properties", fr: "Biens", it: "Immobili", de: "Immobilien", pt: "Imóveis", ru: "Недвижимость" }[locale], item: absoluteUrl(cataloguePath(locale)) }, { "@type": "ListItem", position: 3, name: property.Title, item: url }] },
     ],
   };
 }

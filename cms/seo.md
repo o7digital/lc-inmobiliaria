@@ -14,6 +14,10 @@ Les titres et descriptions des pages sont dans `src/lib/seo/metadata.ts`. Les fi
 
 Les changements apportés dans le Studio sont lus à la requête suivante. Les modifications de texte du site continuent d'invalider le cache existant. Un changement volontaire du slug d'une fiche déjà publiée demande une redirection de l'ancienne adresse : conserver les slugs publiés lorsque le titre seul change.
 
+## Langues
+
+Les sept langues sont définies dans `src/types/siteLocale.ts` : es, en, fr, it, de, pt et ru. Les chemins publics et les alternances sont centralisés dans `src/lib/seo/routes.ts`. Le middleware transmet la langue de la requête au layout racine ; les documents HTML et l'en-tête `Content-Language` utilisent la même langue dès la réponse du serveur. Le menu conserve le contexte de navigation et privilégie les variantes `hreflang` d'une fiche. Les prix restent dans leur devise d'origine et seuls les formats d'affichage changent.
+
 ## WebP et chargement
 
 Les photos du catalogue, de la galerie, du diaporama et du portrait utilisent l'optimiseur Next.js : encodage WebP pour les navigateurs compatibles, variantes de largeur et cache. Les originaux du CMS sont conservés. Les miniatures ne téléchargent plus systématiquement la photo d'origine entière. La première image du diaporama est prioritaire.

@@ -14,6 +14,42 @@ const BLockFeatureTwo = ({ locale = "es" }: { locale?: SiteLocale }) => {
             { title: "Wide Coverage", desc: "Strong presence in major metro areas with a high-quality property portfolio." },
          ],
       },
+      pt: {
+        "heading": "Por que escolher a LC Inmobiliaria?",
+        "subheading": "Seu parceiro imobiliário de confiança em cada negociação.",
+        "cards": [
+          {
+            "title": "Experiência",
+            "desc": "Mais de 10 anos no mercado imobiliário, com orientação especializada em cada etapa."
+          },
+          {
+            "title": "Assessoria personalizada",
+            "desc": "Acompanhamos você da busca à conclusão da negociação, com atendimento personalizado."
+          },
+          {
+            "title": "Ampla cobertura",
+            "desc": "Presença nas principais regiões metropolitanas, com um portfólio de imóveis de qualidade."
+          }
+        ]
+      },
+      ru: {
+        "heading": "Почему LC Inmobiliaria?",
+        "subheading": "Ваш надёжный партнёр в каждой сделке с недвижимостью.",
+        "cards": [
+          {
+            "title": "Опыт",
+            "desc": "Более 10 лет на рынке недвижимости и профессиональная поддержка на каждом этапе."
+          },
+          {
+            "title": "Индивидуальный подход",
+            "desc": "Индивидуально сопровождаем вас от поиска до завершения сделки."
+          },
+          {
+            "title": "Широкая география",
+            "desc": "Работаем в крупных городских районах и предлагаем качественный выбор недвижимости."
+          }
+        ]
+      },
       fr: {
          heading: "Pourquoi choisir LC Inmobiliaria ?",
          subheading: "Votre partenaire immobilier de confiance pour chaque transaction.",

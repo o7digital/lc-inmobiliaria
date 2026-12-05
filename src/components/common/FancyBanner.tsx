@@ -24,6 +24,24 @@ const FancyBanner = ({ style, locale = "es" }: { style?: boolean; locale?: SiteL
          agentText: "Already an agent? ",
          loginText: "Log in.",
       },
+      pt: {
+        "headingStart": "Comece sua ",
+        "headingHighlight": "jornada imobiliária",
+        "headingEnd": ".",
+        "emailPlaceholder": "Endereço de e-mail",
+        "button": "Começar",
+        "agentText": "Já é corretor? ",
+        "loginText": "Entre."
+      },
+      ru: {
+        "headingStart": "Начните свой ",
+        "headingHighlight": "путь в мире недвижимости",
+        "headingEnd": ".",
+        "emailPlaceholder": "Адрес электронной почты",
+        "button": "Начать",
+        "agentText": "Вы агент? ",
+        "loginText": "Войти."
+      },
       fr: {
          headingStart: "Commencez votre ",
          headingHighlight: "parcours immobilier",

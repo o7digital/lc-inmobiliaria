@@ -20,6 +20,8 @@ const Hero = ({ locale = "es" }: { locale?: SiteLocale }) => {
   const heroSubtitleMap: Record<SiteLocale, string> = {
     es: "Encuentra la casa de tus sueños con nosotros.",
     en: "Find the home of your dreams with us.",
+    pt: "Encontre a casa dos seus sonhos conosco.",
+    ru: "Найдите дом своей мечты вместе с нами.",
     fr: "Trouvez la maison de vos reves avec nous.",
     it: "Trova la casa dei tuoi sogni con noi.",
     de: "Finden Sie mit uns Ihr Traumhaus.",

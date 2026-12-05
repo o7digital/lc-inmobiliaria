@@ -6,6 +6,20 @@ import { pagePaths, cataloguePath } from "@/lib/seo/routes";
 const copy = {
   es: { title: "LC Inmobiliaria", properties: "Ver propiedades", about: "Quiénes somos", contact: "Contacto", close: "Cerrar menú" },
   en: { title: "LC Inmobiliaria", properties: "View properties", about: "About us", contact: "Contact", close: "Close menu" },
+  pt: {
+    "title": "LC Inmobiliaria",
+    "properties": "Ver imóveis",
+    "about": "Sobre nós",
+    "contact": "Contato",
+    "close": "Fechar menu"
+  },
+  ru: {
+    "title": "LC Inmobiliaria",
+    "properties": "Смотреть недвижимость",
+    "about": "О нас",
+    "contact": "Контакты",
+    "close": "Закрыть меню"
+  },
   fr: { title: "LC Inmobiliaria", properties: "Voir les biens", about: "Qui sommes-nous", contact: "Contact", close: "Fermer le menu" },
   it: { title: "LC Inmobiliaria", properties: "Vedi gli immobili", about: "Chi siamo", contact: "Contatti", close: "Chiudi menu" },
   de: { title: "LC Inmobiliaria", properties: "Immobilien ansehen", about: "Über uns", contact: "Kontakt", close: "Menü schließen" },

@@ -23,6 +23,74 @@ const copy: Record<SiteLocale, Record<PageKey, [string, string]>> = {
     privacy: ["Privacy policy", "Read how LC Inmobiliaria handles the personal information you share when enquiring about our real estate services."],
     cookies: ["Cookie policy", "Learn how cookies are used on the LC Inmobiliaria website and how to manage your preferences."],
   },
+  pt: {
+    "home": [
+      "Agência imobiliária no México",
+      "Encontre casas, terrenos, escritórios e galpões à venda ou para alugar no México, com a assessoria personalizada da LC Inmobiliaria."
+    ],
+    "properties": [
+      "Imóveis à venda e para alugar no México",
+      "Conheça os imóveis da LC Inmobiliaria no México: casas, terrenos, escritórios e galpões, com fotos, preços e características."
+    ],
+    "about": [
+      "Sobre nossa agência imobiliária",
+      "Conheça a LC Inmobiliaria e Lourdes Cázares, com mais de 20 anos de experiência no mercado imobiliário mexicano."
+    ],
+    "services": [
+      "Serviços de venda, aluguel e assessoria imobiliária",
+      "Venda, aluguel e acompanhamento de negociações imobiliárias no México. Conheça os serviços da LC Inmobiliaria."
+    ],
+    "consulting": [
+      "Consultoria em investimentos imobiliários",
+      "Análise de mercado, avaliação de terrenos e projetos e orientação para investimentos imobiliários no México com a LC Inmobiliaria."
+    ],
+    "contact": [
+      "Contato e visitas aos imóveis",
+      "Agende uma visita ou fale com a LC Inmobiliaria por telefone, e-mail ou WhatsApp: +52 55 4190 1756."
+    ],
+    "privacy": [
+      "Política de privacidade",
+      "Saiba como a LC Inmobiliaria trata os dados pessoais compartilhados ao solicitar informações sobre seus serviços imobiliários."
+    ],
+    "cookies": [
+      "Política de cookies e preferências",
+      "Saiba como os cookies são utilizados no site da LC Inmobiliaria e como gerenciar suas preferências."
+    ]
+  },
+  ru: {
+    "home": [
+      "Агентство недвижимости в Мексике",
+      "Дома, участки, офисы и склады на продажу и в аренду в Мексике. Индивидуальное сопровождение от LC Inmobiliaria."
+    ],
+    "properties": [
+      "Недвижимость на продажу и в аренду в Мексике",
+      "Недвижимость LC Inmobiliaria в Мексике: дома, участки, офисы и склады с фотографиями, ценами и характеристиками."
+    ],
+    "about": [
+      "О нашем агентстве недвижимости",
+      "Познакомьтесь с LC Inmobiliaria и Лурдес Касарес: более 20 лет опыта работы с недвижимостью в Мексике."
+    ],
+    "services": [
+      "Продажа, аренда и сопровождение сделок",
+      "Продажа и аренда жилой и коммерческой недвижимости в Мексике. Индивидуальное сопровождение от LC Inmobiliaria."
+    ],
+    "consulting": [
+      "Консультации по инвестициям в недвижимость",
+      "Анализ рынка, оценка участков и проектов, консультации по инвестициям в недвижимость Мексики от LC Inmobiliaria."
+    ],
+    "contact": [
+      "Контакты и запись на просмотр",
+      "Запишитесь на просмотр или задайте вопрос LC Inmobiliaria по телефону, электронной почте или WhatsApp: +52 55 4190 1756."
+    ],
+    "privacy": [
+      "Политика конфиденциальности",
+      "Узнайте, как LC Inmobiliaria обрабатывает персональные данные, предоставленные при обращении за услугами в сфере недвижимости."
+    ],
+    "cookies": [
+      "Политика использования файлов cookie",
+      "Информация об использовании файлов cookie на сайте LC Inmobiliaria и управлении вашими настройками."
+    ]
+  },
   fr: {
     home: ["Immobilier au Mexique : vente et location", "Découvrez des maisons, terrains, bureaux et entrepôts à vendre ou louer au Mexique, avec les conseils personnalisés de LC Inmobiliaria."],
     properties: ["Biens immobiliers à vendre et à louer au Mexique", "Consultez les biens de LC Inmobiliaria au Mexique : maisons, terrains, bureaux et entrepôts, avec photos, prix et caractéristiques."],
@@ -62,7 +130,9 @@ export function pageMetadata(page: PageKey, locale: SiteLocale = "es"): Metadata
   return {
     title: { absolute: title }, description,
     alternates: { canonical: url, languages: languageAlternates(page) },
-    openGraph: { type: "website", title, description, url, siteName: SITE_NAME, locale: { es: "es_MX", en: "en_US", fr: "fr_FR", it: "it_IT", de: "de_DE" }[locale], images: [{ url: absoluteUrl("/og/lc-inmobiliaria.jpg"), width: 1200, height: 630, alt: SITE_NAME }] },
+    openGraph: { type: "website", title, description, url, siteName: SITE_NAME, locale: { es: "es_MX", en: "en_US",
+    pt: "pt_BR",
+    ru: "ru_RU", fr: "fr_FR", it: "it_IT", de: "de_DE" }[locale], images: [{ url: absoluteUrl("/og/lc-inmobiliaria.jpg"), width: 1200, height: 630, alt: SITE_NAME }] },
     twitter: { card: "summary_large_image", title, description, images: [absoluteUrl("/og/lc-inmobiliaria.jpg")] },
   };
 }

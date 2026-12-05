@@ -6,6 +6,8 @@ const ContactArea = ({ locale = "es" }: { locale?: SiteLocale }) => {
    const titleMap: Record<SiteLocale, string> = {
       es: "¿Preguntas? No dudes en contactarnos",
       en: "Questions? Feel free to contact us.",
+      pt: "Dúvidas? Entre em contato conosco.",
+      ru: "Есть вопросы? Свяжитесь с нами.",
       fr: "Des questions ? Contactez-nous sans hesitation.",
       it: "Domande? Contattaci senza esitazione.",
       de: "Fragen? Kontaktieren Sie uns gerne.",

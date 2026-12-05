@@ -10,6 +10,22 @@ export type GalleryItem = { url: string; alt?: string | null };
 const labels = {
   es: { photos: "fotos", view: "Ver todas las fotos", close: "Cerrar galería", previous: "Foto anterior", next: "Foto siguiente", photo: "Foto" },
   en: { photos: "photos", view: "View all photos", close: "Close gallery", previous: "Previous photo", next: "Next photo", photo: "Photo" },
+  pt: {
+    "photos": "fotos",
+    "view": "Ver todas as fotos",
+    "close": "Fechar galeria",
+    "previous": "Foto anterior",
+    "next": "Próxima foto",
+    "photo": "Foto"
+  },
+  ru: {
+    "photos": "фотографии",
+    "view": "Все фотографии",
+    "close": "Закрыть галерею",
+    "previous": "Предыдущее фото",
+    "next": "Следующее фото",
+    "photo": "Фото"
+  },
   fr: { photos: "photos", view: "Voir toutes les photos", close: "Fermer la galerie", previous: "Photo précédente", next: "Photo suivante", photo: "Photo" },
   it: { photos: "foto", view: "Vedi tutte le foto", close: "Chiudi galleria", previous: "Foto precedente", next: "Foto successiva", photo: "Foto" },
   de: { photos: "Fotos", view: "Alle Fotos ansehen", close: "Galerie schließen", previous: "Vorheriges Foto", next: "Nächstes Foto", photo: "Foto" },

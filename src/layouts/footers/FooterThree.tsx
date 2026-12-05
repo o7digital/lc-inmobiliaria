@@ -31,6 +31,8 @@ const FooterThree = ({ locale = "es" }: FooterThreeProps) => {
    const cookieTitleMap: Record<SiteLocale, string> = {
       es: "Uso de Cookies",
       en: "Cookie Usage",
+      pt: "Uso de cookies",
+      ru: "Использование файлов cookie",
       fr: "Utilisation des Cookies",
       it: "Uso dei Cookie",
       de: "Cookie-Nutzung",
@@ -39,6 +41,8 @@ const FooterThree = ({ locale = "es" }: FooterThreeProps) => {
    const cookiePolicyLabelMap: Record<SiteLocale, string> = {
       es: "Política de Cookies",
       en: "Cookies Policy",
+      pt: "Política de cookies",
+      ru: "Политика использования cookie",
       fr: "Politique de Cookies",
       it: "Politica dei Cookie",
       de: "Cookie-Richtlinie",
@@ -47,6 +51,8 @@ const FooterThree = ({ locale = "es" }: FooterThreeProps) => {
    const rejectLabelMap: Record<SiteLocale, string> = {
       es: "✕ Rechazar",
       en: "✕ Reject",
+      pt: "✕ Recusar",
+      ru: "✕ Отклонить",
       fr: "✕ Refuser",
       it: "✕ Rifiuta",
       de: "✕ Ablehnen",
@@ -55,6 +61,8 @@ const FooterThree = ({ locale = "es" }: FooterThreeProps) => {
    const acceptLabelMap: Record<SiteLocale, string> = {
       es: "✓ Aceptar Todo",
       en: "✓ Accept All",
+      pt: "✓ Aceitar todos",
+      ru: "✓ Принять все",
       fr: "✓ Tout Accepter",
       it: "✓ Accetta Tutto",
       de: "✓ Alle Akzeptieren",
@@ -63,6 +71,8 @@ const FooterThree = ({ locale = "es" }: FooterThreeProps) => {
    const copyrightMap: Record<SiteLocale, string> = {
       es: "Copyright ©2025 LC INMOBILIARIA. Todos los derechos reservados.",
       en: "Copyright ©2025 LC INMOBILIARIA. All rights reserved.",
+      pt: "Copyright ©2025 LC INMOBILIARIA. Todos os direitos reservados.",
+      ru: "Copyright ©2025 LC INMOBILIARIA. Все права защищены.",
       fr: "Copyright ©2025 LC INMOBILIARIA. Tous droits reserves.",
       it: "Copyright ©2025 LC INMOBILIARIA. Tutti i diritti riservati.",
       de: "Copyright ©2025 LC INMOBILIARIA. Alle Rechte vorbehalten.",
@@ -71,12 +81,29 @@ const FooterThree = ({ locale = "es" }: FooterThreeProps) => {
    const cookieDescription = {
       es: "Puedes aceptar o rechazar las cookies opcionales de análisis y personalización. Consulta nuestra",
       en: "You can accept or reject optional analytics and personalization cookies. See our",
+      pt: "Você pode aceitar ou recusar os cookies opcionais de análise e personalização. Consulte nossa",
+      ru: "Вы можете принять или отклонить необязательные файлы cookie для аналитики и персонализации. Подробнее:",
       fr: "Vous pouvez accepter ou refuser les cookies facultatifs d’analyse et de personnalisation. Consultez notre",
       it: "Puoi accettare o rifiutare i cookie facoltativi di analisi e personalizzazione. Consulta la nostra",
       de: "Sie können optionale Analyse- und Personalisierungs-Cookies akzeptieren oder ablehnen. Lesen Sie unsere",
    }[locale];
 
    const renderFooterCopy = () => {
+      if (locale === "pt" || locale === "ru") {
+         const copy = {
+            pt: { description: "A LC Inmobiliaria é uma agência imobiliária na Cidade do México especializada na venda e no aluguel de imóveis residenciais e de alto padrão.", properties: "Imóveis à venda e para alugar", services: "Serviços imobiliários", consulting: "Consultoria para investidores", about: "Sobre nós" },
+            ru: { description: "LC Inmobiliaria — агентство недвижимости в Мехико, специализирующееся на продаже и аренде жилой и элитной недвижимости.", properties: "Продажа и аренда недвижимости", services: "Услуги агентства", consulting: "Консультации для инвесторов", about: "О нас" },
+         }[locale];
+         return <div className="mt-3" style={{ fontSize: "12px", lineHeight: 1.6, color: "#666" }}>
+            <p>{copy.description}</p>
+            <nav className="d-flex flex-wrap gap-3">
+               <Link href={propertiesHref}>{copy.properties}</Link>
+               <Link href={servicesHref}>{copy.services}</Link>
+               <Link href={consultingHref}>{copy.consulting}</Link>
+               <Link href={aboutHref}>{copy.about}</Link>
+            </nav>
+         </div>;
+      }
       if (locale === "es") {
          return (
             <>

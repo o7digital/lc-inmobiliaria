@@ -23,6 +23,8 @@ type Field = { key: string; html: string; kind?: "text" | "image" };
 const languageNames: Record<Locale, string> = {
   es: "Español",
   en: "English",
+  pt: "Português",
+  ru: "Русский",
   fr: "Français",
   it: "Italiano",
   de: "Deutsch",

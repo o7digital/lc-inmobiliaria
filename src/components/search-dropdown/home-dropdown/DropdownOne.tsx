@@ -79,6 +79,82 @@ const DropdownOne = ({ style, locale = "es" }: { style?: boolean; locale?: SiteL
          { value: "buy-land", text: "Buy Land" },
          { value: "sell-land", text: "Sell Land" },
       ],
+      pt: [
+        {
+          "value": "",
+          "text": "Todas as categorias"
+        },
+        {
+          "value": "buy-apartments",
+          "text": "Comprar apartamentos"
+        },
+        {
+          "value": "rent-apartments",
+          "text": "Alugar apartamentos"
+        },
+        {
+          "value": "buy-houses",
+          "text": "Comprar casas"
+        },
+        {
+          "value": "rent-houses",
+          "text": "Alugar casas"
+        },
+        {
+          "value": "buy-offices",
+          "text": "Comprar escritórios"
+        },
+        {
+          "value": "rent-offices",
+          "text": "Alugar escritórios"
+        },
+        {
+          "value": "buy-land",
+          "text": "Comprar terrenos"
+        },
+        {
+          "value": "sell-land",
+          "text": "Vender terrenos"
+        }
+      ],
+      ru: [
+        {
+          "value": "",
+          "text": "Все категории"
+        },
+        {
+          "value": "buy-apartments",
+          "text": "Купить квартиру"
+        },
+        {
+          "value": "rent-apartments",
+          "text": "Снять квартиру"
+        },
+        {
+          "value": "buy-houses",
+          "text": "Купить дом"
+        },
+        {
+          "value": "rent-houses",
+          "text": "Снять дом"
+        },
+        {
+          "value": "buy-offices",
+          "text": "Купить офис"
+        },
+        {
+          "value": "rent-offices",
+          "text": "Снять офис"
+        },
+        {
+          "value": "buy-land",
+          "text": "Купить участок"
+        },
+        {
+          "value": "sell-land",
+          "text": "Продать участок"
+        }
+      ],
       fr: [
          { value: "", text: "Toutes les categories" },
          { value: "buy-apartments", text: "Acheter des Appartements" },
@@ -117,6 +193,22 @@ const DropdownOne = ({ style, locale = "es" }: { style?: boolean; locale?: SiteL
    const labelsMap: Record<SiteLocale, { looking: string; location: string; allLocations: string; priceRange: string; searchNow: string; search: string }> = {
       es: { looking: "Estoy buscando...", location: "Ubicación", allLocations: "Todas las ubicaciones", priceRange: "Rango de precio", searchNow: "Buscar ahora", search: "Buscar" },
       en: { looking: "I'm looking for...", location: "Location", allLocations: "All locations", priceRange: "Price range", searchNow: "Search now", search: "Search" },
+      pt: {
+        "looking": "Estou procurando...",
+        "location": "Localização",
+        "allLocations": "Todas as localizações",
+        "priceRange": "Faixa de preço",
+        "searchNow": "Buscar agora",
+        "search": "Buscar"
+      },
+      ru: {
+        "looking": "Я ищу...",
+        "location": "Расположение",
+        "allLocations": "Все районы",
+        "priceRange": "Диапазон цен",
+        "searchNow": "Найти сейчас",
+        "search": "Найти"
+      },
       fr: { looking: "Je recherche...", location: "Localisation", allLocations: "Toutes les zones", priceRange: "Plage de prix", searchNow: "Rechercher", search: "Rechercher" },
       it: { looking: "Sto cercando...", location: "Localita", allLocations: "Tutte le localita", priceRange: "Fascia di prezzo", searchNow: "Cerca ora", search: "Cerca" },
       de: { looking: "Ich suche...", location: "Standort", allLocations: "Alle Standorte", priceRange: "Preisspanne", searchNow: "Jetzt suchen", search: "Suchen" },

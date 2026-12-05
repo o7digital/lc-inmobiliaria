@@ -10,6 +10,14 @@ const FancyBannerTwo = ({ locale = "es" }: { locale?: SiteLocale }) => {
    const textMap: Record<SiteLocale, { title: string; button: string }> = {
       es: { title: "¿Tienes alguna consulta? No dudes en contactarnos.", button: "ENVIAR MENSAJE" },
       en: { title: "Have any questions? Do not hesitate to contact us.", button: "SEND MESSAGE" },
+      pt: {
+        "title": "Tem alguma dúvida? Entre em contato conosco.",
+        "button": "ENVIAR MENSAGEM"
+      },
+      ru: {
+        "title": "Есть вопросы? Свяжитесь с нами.",
+        "button": "ОТПРАВИТЬ СООБЩЕНИЕ"
+      },
       fr: { title: "Une question ? N'hesitez pas a nous contacter.", button: "ENVOYER UN MESSAGE" },
       it: { title: "Hai domande? Non esitare a contattarci.", button: "INVIA MESSAGGIO" },
       de: { title: "Fragen? Kontaktieren Sie uns gerne.", button: "NACHRICHT SENDEN" },

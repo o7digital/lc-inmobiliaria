@@ -7,6 +7,7 @@ import ScrollToTop from "@/components/common/ScrollToTop";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SiteLocale, getLocalePrefix } from "@/types/siteLocale";
+import { localeFromPath } from "@/lib/seo/routes";
 
 if (typeof window !== "undefined") {
     require("bootstrap/dist/js/bootstrap");
@@ -14,20 +15,14 @@ if (typeof window !== "undefined") {
 
 const Wrapper = ({ children }: any) => {
     const pathname = usePathname();
-    const locale: SiteLocale = pathname?.startsWith("/en")
-        ? "en"
-        : pathname?.startsWith("/fr")
-            ? "fr"
-            : pathname?.startsWith("/it")
-                ? "it"
-                : pathname?.startsWith("/de")
-                    ? "de"
-                    : "es";
+    const locale = localeFromPath(pathname || "/");
     const localePrefix = getLocalePrefix(locale);
     const privacyHref = locale === "es" ? "/aviso-privacidad" : `${localePrefix}/privacy-policy`;
     const privacyLabelMap: Record<SiteLocale, string> = {
         es: "🔒 Aviso de Privacidad",
         en: "🔒 Privacy Policy",
+        pt: "🔒 Política de privacidade",
+        ru: "🔒 Конфиденциальность",
         fr: "🔒 Politique de Confidentialite",
         it: "🔒 Informativa Privacy",
         de: "🔒 Datenschutz",
