@@ -8,6 +8,8 @@ import { pageMetadata } from "@/lib/seo/metadata";
 import { SITE_URL } from "@/lib/seo/routes";
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
+import { Suspense } from "react";
+import OliviaChat from "@/components/olivia/OliviaChat";
 export const metadata: Metadata = { ...pageMetadata("home"), metadataBase: new URL(SITE_URL), icons: { icon: "/favicon.svg" } };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0D1A1C" };
 
@@ -41,6 +43,7 @@ export default async function RootLayout({
         <div className="main-page-wrapper">
           <Providers content={content}>{children}</Providers>
         </div>
+        <Suspense fallback={null}><OliviaChat /></Suspense>
       </body>
     </html>
   )

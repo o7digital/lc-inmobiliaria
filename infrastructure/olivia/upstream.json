@@ -1,0 +1,10 @@
+{
+  "engine": "Olivia AI 3.6",
+  "baseImage": "cusi-olivia36:local",
+  "verifiedImageId": "sha256:e2f040b3e077384b63dae007d0ddd921a3e296cd2ceca24ad5cddb2bb8085ca3",
+  "coreOrigin": "o7digital/olivia-v3",
+  "upstreamRevision": "3453702",
+  "tenant": "lcinmobiliaria",
+  "knowledge": "LC business profile and live published LC catalogue only",
+  "database": "dedicated PostgreSQL, no existing client database reused"
+}

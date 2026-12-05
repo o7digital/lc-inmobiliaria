@@ -9,7 +9,9 @@
     "lint": "next lint",
     "test:studio": "tsx --test cms/model.test.ts",
     "test:e2e": "playwright test",
-    "test:seo": "tsx --test cms/seo.test.ts"
+    "test:seo": "tsx --test cms/seo.test.ts",
+    "test:olivia": "tsx --test cms/olivia.test.ts",
+    "test:e2e:olivia": "playwright test olivia.spec.ts"
   },
   "dependencies": {
     "@emailjs/browser": "^4.1.0",

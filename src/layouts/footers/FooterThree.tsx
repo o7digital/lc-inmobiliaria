@@ -296,6 +296,7 @@ const FooterThree = ({ locale = "es" }: FooterThreeProps) => {
 
          {showCookies && (
             <div
+               id="lc-cookie-banner"
                className="position-fixed w-100 bg-dark text-white p-3"
                style={{
                   bottom: 0,

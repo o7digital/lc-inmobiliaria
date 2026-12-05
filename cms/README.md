@@ -46,6 +46,8 @@ Les pages et fiches rendent leur langue dans le HTML initial, avec des métadonn
 
 ## Accès et sécurité
 
+Le site public intègre également [Olivia IA 3.6](../infrastructure/olivia/README.md), dans les sept langues. Elle consulte uniquement le catalogue publié à chaque réponse ; les changements de prix ou de caractéristiques publiés dans le Studio sont disponibles sans réimport. Son panneau anthracite et doré n'apparaît pas dans le Studio ou l'aperçu de l'éditeur.
+
 La remise initiale est dans `~/.local/share/lc-inmobiliaria-studio/access.json`, permissions `0600`. Le propriétaire se connecte avec ce compte Directus, puis peut changer le mot de passe dans le Studio. Les variables de bootstrap Railway ne remplacent pas un mot de passe changé dans Directus. Le Studio ne propose pas de réinitialisation par email ; une récupération administrative passe par Directus.
 
 Les jetons d'accès et de renouvellement sont chiffrés dans un cookie HttpOnly, SameSite Strict et Secure en ligne. Les écritures vérifient l'origine et les types autorisés. Les textes sont nettoyés, les signatures d'images sont vérifiées, les sauvegardes refusent une révision déjà dépassée. Les routes privées exigent la session de l'utilisateur ; aucun jeton CMS n'est envoyé au JavaScript.

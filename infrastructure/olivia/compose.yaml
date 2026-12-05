@@ -1,0 +1,49 @@
+name: lc-inmobiliaria-olivia36
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: lc-inmobiliaria-olivia36-db
+    restart: unless-stopped
+    mem_limit: 176m
+    env_file: .env.db
+    volumes: ["database:/var/lib/postgresql/data", "./init.sql:/docker-entrypoint-initdb.d/01-vector.sql:ro"]
+    networks: [private]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  api:
+    build: .
+    image: lc-inmobiliaria-olivia36:local
+    container_name: lc-inmobiliaria-olivia36
+    restart: unless-stopped
+    mem_limit: 256m
+    env_file: .env
+    ports: ["127.0.0.1:8141:8093"]
+    depends_on:
+      postgres: { condition: service_healthy }
+    networks:
+      private: {}
+      egress: {}
+      proxy:
+        aliases: [lc-inmobiliaria-olivia36]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8093/health', timeout=5)"]
+      interval: 15s
+      timeout: 6s
+      retries: 10
+      start_period: 60s
+networks:
+  private:
+    internal: true
+    ipam:
+      config: [{ subnet: 10.254.81.0/28 }]
+  egress:
+    ipam:
+      config: [{ subnet: 10.254.81.16/28 }]
+  proxy:
+    external: true
+    name: mailcowdockerized_mailcow-network
+volumes:
+  database: {}
