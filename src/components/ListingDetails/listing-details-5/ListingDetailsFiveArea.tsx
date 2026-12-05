@@ -246,7 +246,7 @@ const ListingDetailsFiveArea = ({ locale = "es" }: { locale?: SiteLocale }) => {
                       <div className="row text-white text-center gy-3">
                         <div className="col-6 col-md-3">
                           <div className="fs-14 text-white-50">{labels.area}</div>
-                          <div className="fs-18 fw-500">{property.Construccion_area || "—"} m²</div>
+                          <div className="fs-18 fw-500">{property.Construccion_area || property.Land_area || "—"} m²</div>
                         </div>
                         <div className="col-6 col-md-3">
                           <div className="fs-14 text-white-50">{labels.beds}</div>
@@ -258,7 +258,7 @@ const ListingDetailsFiveArea = ({ locale = "es" }: { locale?: SiteLocale }) => {
                         </div>
                         <div className="col-6 col-md-3">
                           <div className="fs-14 text-white-50">{labels.parking}</div>
-                          <div className="fs-18 fw-500">{property.Parking_spaces ?? "—"}</div>
+                          <div className="fs-18 fw-500">{property.Parking_spaces || "—"}</div>
                         </div>
                       </div>
                     </div>
@@ -267,7 +267,11 @@ const ListingDetailsFiveArea = ({ locale = "es" }: { locale?: SiteLocale }) => {
                   {property.Descripcion && (
                     <>
                       <h4 className="mb-15">{labels.description}</h4>
-                      <p className="lh-lg mb-30">{property.Descripcion}</p>
+                      <div
+                        className="lh-lg mb-30"
+                        style={{ whiteSpace: "pre-line" }}
+                        dangerouslySetInnerHTML={{ __html: property.Descripcion }}
+                      />
                     </>
                   )}
 
@@ -287,8 +291,8 @@ const ListingDetailsFiveArea = ({ locale = "es" }: { locale?: SiteLocale }) => {
                   <div className="card border-0 shadow-sm rounded-4">
                     <div className="card-body">
                       <h5 className="mb-10">{labels.contact}</h5>
-                      <p className="mb-2">Tel: +52 123 456 7890</p>
-                      <p className="mb-0">Email: info@lc-inmobiliaria.com</p>
+                      <p className="mb-2"><a href="tel:+525541901756">Tel: +52 55 4190 1756</a></p>
+                      <p className="mb-0"><a href="mailto:arceml64@hotmail.com">arceml64@hotmail.com</a></p>
                     </div>
                   </div>
                 </div>

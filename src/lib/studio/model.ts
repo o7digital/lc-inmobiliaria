@@ -39,6 +39,7 @@ export interface Property {
   bathrooms: number;
   parking: number;
   area: number;
+  landArea?: number;
   operation: string;
   type: string;
   featured: boolean;
@@ -66,6 +67,7 @@ export const emptyProperty = (): Property => ({
   bathrooms: 0,
   parking: 0,
   area: 0,
+  landArea: 0,
   operation: "venta",
   type: "casa",
   featured: false,
@@ -137,6 +139,16 @@ export function validateProperty(input: unknown): Property {
   }
   if (typeof data.featured !== "boolean")
     throw new Error("Valor de destacada inválido.");
+  if (data.landArea !== undefined) {
+    if (
+      typeof data.landArea !== "number" ||
+      !Number.isFinite(data.landArea) ||
+      data.landArea < 0 ||
+      data.landArea > 1e12
+    )
+      throw new Error("Número inválido: landArea");
+    result.landArea = data.landArea;
+  }
   result.featured = data.featured;
   result.description = cleanHtml(result.description);
   if (
@@ -179,12 +191,13 @@ export function publicProperty(id: string, p: Property) {
     Bedrooms: p.bedrooms,
     Bathrooms: p.bathrooms,
     Parking_spaces: p.parking,
-    Area: p.area,
+    Area: p.area || p.landArea || 0,
     Construccion_area: p.area,
+    Land_area: p.landArea || 0,
     Operation_type: [p.operation],
     Property_type: [p.type],
     Featured: p.featured,
-    Descripcion: p.description,
+    Descripcion: cleanHtml(p.description),
     Amenidades: p.amenities,
     Image: p.image ? `/api/studio-media/${p.image}` : undefined,
     images: p.gallery.map((id) => ({

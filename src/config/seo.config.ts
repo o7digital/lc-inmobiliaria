@@ -6,7 +6,7 @@
 export const SEO_CONFIG = {
   // Informations de base
   siteName: 'LC Inmobiliaria',
-  siteUrl: 'https://www.lcinmobiliaria.com', // ⚠️ À MODIFIER avec votre vrai domaine
+  siteUrl: 'https://lcinmobiliaria.com.mx',
   
   // Informations de l'organisation
   organization: {
@@ -27,14 +27,14 @@ export const SEO_CONFIG = {
     
     // Contact (OPTIONNEL pour sécurité)
     contact: {
-      telephone: '', // Laisser vide pour éviter appels non désirés
-      email: 'contacto@lcinmobiliaria.com', // ⚠️ À MODIFIER - Email uniquement
+      telephone: '+525541901756',
+      email: 'arceml64@hotmail.com',
       contactType: 'customer service',
     },
     
     // Réseaux sociaux
     socialMedia: {
-      facebook: 'https://www.facebook.com/lcinmobiliaria', // ⚠️ À MODIFIER ou supprimer
+      facebook: 'https://www.facebook.com/lcinmobiliaria.mx',
       instagram: 'https://www.instagram.com/lcinmobiliaria', // ⚠️ À MODIFIER ou supprimer
       twitter: '', // ⚠️ Ajouter si applicable
       linkedin: '', // ⚠️ Ajouter si applicable

@@ -833,6 +833,7 @@ export default function Studio() {
                         ["bathrooms", "Baños"],
                         ["parking", "Estacionamientos"],
                         ["area", "Construcción (m²)"],
+                        ["landArea", "Terreno (m²)"],
                       ].map(([key, label]) => (
                         <label key={key}>
                           {label}

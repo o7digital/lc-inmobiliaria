@@ -23,6 +23,7 @@ test("property validation rejects invalid numbers, URLs and arbitrary media sour
   assert.equal(validateProperty(p).title, p.title);
   for (const changed of [
     { price: -1 },
+    { landArea: -1 },
     { price: Infinity },
     { slug: "../api" },
     { image: "https://example.com/image.jpg" },
@@ -67,4 +68,22 @@ test("public mapping retains legacy IDs, slugs, currencies and ordered photos wi
     ),
     undefined,
   );
+});
+
+test("public descriptions preserve formatting and remove executable HTML", () => {
+  const property = {
+    ...emptyProperty(),
+    description: '<p><strong>Casa</strong></p><script>bad()</script><a href="javascript:bad()">Contacto</a>',
+  };
+  const mapped = publicProperty("description-check", property);
+  assert.match(mapped.Descripcion, /<p><strong>Casa<\/strong><\/p>/);
+  assert.doesNotMatch(mapped.Descripcion, /script|javascript|bad\(/);
+});
+
+test("land dimensions remain distinct from built dimensions", () => {
+  const p = { ...emptyProperty(), area: 0, landArea: 504 };
+  const result = publicProperty("land-check", p);
+  assert.equal(result.Area, 504);
+  assert.equal(result.Land_area, 504);
+  assert.equal(result.Construccion_area, 0);
 });

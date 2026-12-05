@@ -545,7 +545,7 @@ const ListingFiveArea = ({ locale = "es" }: { locale?: SiteLocale }) => {
                           <li className="d-flex align-items-center">
                             <Image src={featureIcon_1} alt="" className="lazy-img icon me-2" />
                             <span className="fs-16">
-                              <span className="color-dark">{item.Construccion_area || "—"}</span>{" "}
+                              <span className="color-dark">{item.Construccion_area || item.Land_area || "—"}</span>{" "}
                               {"m²"}
                             </span>
                           </li>

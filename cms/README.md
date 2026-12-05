@@ -20,6 +20,14 @@ Les médias ont été copiés dans Directus. Le site n'a plus de dépendance act
 
 L'export original, les images originales et le rapport de migration sont dans `~/.local/share/lc-inmobiliaria-studio/`. Le script `migrate-dato.mjs` ajoute uniquement les biens et fichiers absents ; il n'écrase pas les éditions. Ne pas relancer un seed pour recréer une fiche supprimée volontairement sans en vérifier la raison.
 
+## Catalogue Facebook du 4 décembre 2026
+
+La page de référence est [LC Inmobiliaria sur Facebook](https://www.facebook.com/lcinmobiliaria.mx/). Six annonces distinctes ont été relevées : Rincón de Echegaray, Cuautitlán, bodega San Pedro de los Pinos, maison en location à Aguascalientes, terrain Loma de Valle Escondido et bureau Privanza. Le visuel supplémentaire de Cuautitlán est un doublon de la même annonce.
+
+La mise à jour comprend cinq nouvelles fiches, le bureau existant avec son identifiant et son slug conservés, et **97 photos** copiées dans Directus. Le bureau est annoncé à **3 500 000 MXN**. Les six autres anciennes fiches sont retirées de la publication et gardées en brouillon avec leurs médias. La présence d'une annonce sur la page de référence ne constitue pas une vérification indépendante de sa disponibilité.
+
+Les versions espagnole et anglaise reprennent les caractéristiques disponibles. Les surfaces absentes ne sont pas inventées ; `landArea` distingue le terrain de la construction. Les captures, sources, export préalable et compte rendu de synchronisation restent dans `~/.local/share/lc-inmobiliaria-studio/facebook-review/`, hors de Git. Ne pas relancer un import en écrasant les éditions ultérieures du Studio.
+
 ## Accès et sécurité
 
 La remise initiale est dans `~/.local/share/lc-inmobiliaria-studio/access.json`, permissions `0600`. Le propriétaire se connecte avec ce compte Directus, puis peut changer le mot de passe dans le Studio. Les variables de bootstrap Railway ne remplacent pas un mot de passe changé dans Directus. Le Studio ne propose pas de réinitialisation par email ; une récupération administrative passe par Directus.
