@@ -30,6 +30,12 @@ La mise à jour comprend cinq nouvelles fiches, le bureau existant avec son iden
 
 Les versions espagnole et anglaise reprennent les caractéristiques disponibles. Les surfaces absentes ne sont pas inventées ; `landArea` distingue le terrain de la construction. Les captures, sources, export préalable et compte rendu de synchronisation restent dans `~/.local/share/lc-inmobiliaria-studio/facebook-review/`, hors de Git. Ne pas relancer un import en écrasant les éditions ultérieures du Studio.
 
+## Jardines de San Mateo — 5 décembre 2026
+
+À la demande du propriétaire, la maison de plain-pied de Jardines de San Mateo est à nouveau publiée en espagnol et en anglais. La fiche existante `MFzP4nhxSzKLbVvXNMh0zA` et son slug `casa-en-venta-san-mateo` sont conservés. Le prix est **7 000 000 MXN** ; les caractéristiques sont **448 m² de terrain**, **326 m² de construction**, **4 chambres**, **4 salles de bains complètes et 1 WC séparé** (`bathrooms: 4.5`), et **6 stationnements**. Les visites utilisent le numéro **55 4190 1756**.
+
+Les **22 photos originales** de l'archive WhatsApp fournie le 5 décembre sont dans Directus et disponibles dans le Studio. Le jardin sert de photo principale et la galerie contient les 22 vues, sans doublon à l'affichage. Les autres fiches restent inchangées. Les exports avant/après, le manifeste des photos avec leurs empreintes SHA-256 et les vérifications sont conservés dans `~/.local/share/lc-inmobiliaria-studio/jardines-san-mateo-2026-12-05/`, hors de Git. Ne pas réimporter en écrasant une édition ultérieure du Studio.
+
 ## Accès et sécurité
 
 La remise initiale est dans `~/.local/share/lc-inmobiliaria-studio/access.json`, permissions `0600`. Le propriétaire se connecte avec ce compte Directus, puis peut changer le mot de passe dans le Studio. Les variables de bootstrap Railway ne remplacent pas un mot de passe changé dans Directus. Le Studio ne propose pas de réinitialisation par email ; une récupération administrative passe par Directus.
