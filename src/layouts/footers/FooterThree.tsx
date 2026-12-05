@@ -2,7 +2,7 @@
 import { CmsText } from "@/components/studio/SiteContent";
 import Image from "next/image"
 import Link from "next/link"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import footerLogo from "@/assets/images/logo/logo_06.svg"
 import { SiteLocale, getLocalePrefix } from "@/types/siteLocale";
 
@@ -11,10 +11,23 @@ type FooterThreeProps = {
 };
 
 const FooterThree = ({ locale = "es" }: FooterThreeProps) => {
-   const [showCookies, setShowCookies] = useState(() => {
-      if (typeof window === "undefined") return true;
-      return localStorage.getItem("lc-cookie-consent") !== "accepted";
-   });
+   const [showCookies, setShowCookies] = useState(false);
+   useEffect(() => {
+      try {
+         const choice = localStorage.getItem("lc-cookie-consent");
+         setShowCookies(choice !== "accepted" && choice !== "rejected");
+      } catch {
+         setShowCookies(true);
+      }
+   }, []);
+   const rememberCookies = (choice: "accepted" | "rejected") => {
+      try {
+         localStorage.setItem("lc-cookie-consent", choice);
+      } catch {
+         // The banner can still close when browser storage is unavailable.
+      }
+      setShowCookies(false);
+   };
 
    const localePrefix = getLocalePrefix(locale);
    const homeHref = localePrefix || "/";
@@ -294,20 +307,14 @@ const FooterThree = ({ locale = "es" }: FooterThreeProps) => {
                      <div className="col-md-4 text-end">
                         <div className="d-flex gap-2 justify-content-end">
                            <button
-                              onClick={() => {
-                                 localStorage.setItem("lc-cookie-consent", "rejected");
-                                 setShowCookies(false);
-                              }}
+                              onClick={() => rememberCookies("rejected")}
                               className="btn btn-outline-light btn-sm"
                               style={{ fontSize: "12px" }}
                            >
                               {rejectLabelMap[locale]}
                            </button>
                            <button
-                              onClick={() => {
-                                 localStorage.setItem("lc-cookie-consent", "accepted");
-                                 setShowCookies(false);
-                              }}
+                              onClick={() => rememberCookies("accepted")}
                               className="btn btn-warning btn-sm text-dark"
                               style={{ fontSize: "12px" }}
                            >

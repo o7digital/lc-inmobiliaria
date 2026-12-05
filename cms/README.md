@@ -10,6 +10,8 @@ Studio privé sur `https://lcinmobiliaria.com.mx/studio` ; `/admin` redirige ver
 - **Biblioteca** : photos JPG, PNG ou WebP de 3 Mo maximum par envoi. Les fichiers sont destinés à être utilisés sur le site ; leurs URL sont publiques. Les nouveaux téléversements ne remplacent jamais un fichier existant.
 - **Mi cuenta** : changement du mot de passe, au moins 14 caractères. La session dure au maximum huit heures.
 
+Les cartes et fiches affichent des icônes pour les chambres, bains, stationnements, construction et terrain. Une valeur à zéro ou absente reste masquée. Les surfaces du terrain et de la construction sont présentées séparément. Les équipements conservent leurs libellés du Studio et reçoivent un pictogramme selon leur contenu. La galerie complète est accessible depuis la mosaïque, avec les flèches et la touche Échap.
+
 Les textes publiés sont présents dans le HTML rendu par le serveur. La publication invalide le cache Next.js ; aucune reconstruction manuelle du site n'est nécessaire. Les listes et fiches des biens consultent uniquement la carte `published`. En l'absence de traduction d'un bien, le site affiche l'espagnol.
 
 ## Migration du 4 décembre 2026

@@ -11,9 +11,9 @@ import { buildDirectusAssetUrl } from "@/lib/directus"
 import { SiteLocale, getLocalePrefix, localeNumberFormatMap } from "@/types/siteLocale";
 
 import icon from "@/assets/images/icon/icon_46.svg"
-import featureIcon_1 from "@/assets/images/icon/icon_32.svg"
-import featureIcon_2 from "@/assets/images/icon/icon_33.svg"
-import featureIcon_3 from "@/assets/images/icon/icon_34.svg"
+import { PropertyFeatures, propertyLocation } from "@/components/property/PropertyFeatures"
+import { PropertyIcon } from "@/components/property/PropertyIcon"
+import styles from "@/components/property/property.module.css"
 
 const ListingFiveArea = ({ locale = "es" }: { locale?: SiteLocale }) => {
   const localePrefix = getLocalePrefix(locale)
@@ -484,99 +484,33 @@ const ListingFiveArea = ({ locale = "es" }: { locale?: SiteLocale }) => {
               <div className="row gx-xxl-5">
                 {datoCurrentItems.map((item: any) => (
                   <div key={item.id} className="col-md-6 d-flex mb-50 wow fadeInUp" data-wow-delay={item.data_delay_time}>
-                    <div className="listing-card-one style-two shadow-none h-100 w-100">
-                      <div className="img-gallery">
-                        <div className="position-relative overflow-hidden">
-                          <div className="tag fw-500">{formatOperationLabel(item.Operation_type?.[0])}</div>
-                          <Link href="#" className="fav-btn tran3s">
-                            <i className="fa-light fa-heart"></i>
-                          </Link>
-                          {true ? (
-                            <Link href={`${detailsBasePath}?slug=${encodeURIComponent(item.Slug || item.id)}&id=${encodeURIComponent(item.id)}`}>
-                              <Image
-                                src={getDatoImage(item)}
-                                alt={item.Title || labels.property}
-                                width={900}
-                                height={600}
-                                className="w-100"
-                                style={{ objectFit: "cover", height: 260 }}
-                                unoptimized
-                              />
-                            </Link>
-                          ) : (
-                            <div id={`carousel${item.carousel}`} className="carousel slide">
-                              <div className="carousel-indicators">
-                                <button
-                                  type="button"
-                                  data-bs-target={`#carousel${item.carousel}`}
-                                  data-bs-slide-to="0"
-                                  className="active"
-                                  aria-current="true"
-                                  aria-label="Slide 1"
-                                ></button>
-                                <button type="button" data-bs-target={`#carousel${item.carousel}`} data-bs-slide-to="1" aria-label="Slide 2"></button>
-                                <button type="button" data-bs-target={`#carousel${item.carousel}`} data-bs-slide-to="2" aria-label="Slide 3"></button>
-                              </div>
-                              <div className="carousel-inner">
-                                {item.carousel_thumb.map((thumb: any, i: any) => (
-                                  <div key={i} className={`carousel-item ${thumb.active}`} data-bs-interval="1000000">
-                                    <Link href={`${detailsBasePath}?id=${item.id}`} className="d-block">
-                                      <Image src={thumb.img} className="w-100" alt="..." />
-                                    </Link>
-                                  </div>
-                                ))}
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-
-                      <div className="property-info pt-20">
+                    <article className={"listing-card-one " + styles.card}>
+                      <Link
+                        href={`${detailsBasePath}?slug=${encodeURIComponent(item.Slug || item.id)}&id=${encodeURIComponent(item.id)}`}
+                        className={styles.cardPhoto}
+                        aria-label={item.Title}
+                      >
+                        <Image src={getDatoImage(item)} alt={item.Title || labels.property} width={900} height={675} unoptimized />
+                        <span className={styles.saleTag}>{formatOperationLabel(item.Operation_type?.[0])}</span>
+                        <span className={styles.photoCount}><PropertyIcon name="photos" />{new Set([item.Image, ...(item.images || []).map((image: any) => image.directus_files_id?.id)].filter(Boolean)).size}</span>
+                      </Link>
+                      <div className={styles.cardBody}>
                         <Link
                           href={`${detailsBasePath}?slug=${encodeURIComponent(item.Slug || item.id)}&id=${encodeURIComponent(item.id)}`}
-                          className="title tran3s d-inline-block"
-                        >
-                          {item.Title}
-                        </Link>
-                        <div className="address">
-                          {[item.Address, item.City, item.State].filter(Boolean).join(", ")}
-                        </div>
-                        <ul className="style-none feature d-flex flex-wrap align-items-center justify-content-between pb-15 pt-5">
-                          <li className="d-flex align-items-center">
-                            <Image src={featureIcon_1} alt="" className="lazy-img icon me-2" />
-                            <span className="fs-16">
-                              <span className="color-dark">{item.Construccion_area || item.Land_area || "—"}</span>{" "}
-                              {"m²"}
-                            </span>
-                          </li>
-                          <li className="d-flex align-items-center">
-                            <Image src={featureIcon_2} alt="" className="lazy-img icon me-2" />
-                            <span className="fs-16">
-                              <span className="color-dark">{item.Bedrooms || "—"}</span>{" "}
-                              {labels.bed}
-                            </span>
-                          </li>
-                          <li className="d-flex align-items-center">
-                            <Image src={featureIcon_3} alt="" className="lazy-img icon me-2" />
-                            <span className="fs-16">
-                              <span className="color-dark">{item.Bathrooms || "—"}</span>{" "}
-                              {labels.bath}
-                            </span>
-                          </li>
-                        </ul>
-                        <div className="pl-footer top-border bottom-border d-flex align-items-center justify-content-between">
-                          <strong className="price fw-500 color-dark">
-                            {formatPrice(item.Price, item.Currency)}
-                          </strong>
+                          className={styles.cardTitle}
+                        >{item.Title}</Link>
+                        <div className={styles.location}><PropertyIcon name="pin" /><span>{propertyLocation([item.Address, item.City, item.State])}</span></div>
+                        <PropertyFeatures property={item} locale={locale} variant="card" />
+                        <div className={styles.cardFooter}>
+                          <div><strong className={styles.cardPrice}>{formatPrice(item.Price, item.Currency)}</strong><small className={styles.currency}>{item.Currency?.[0] || "MXN"}</small></div>
                           <Link
                             href={`${detailsBasePath}?slug=${encodeURIComponent(item.Slug || item.id)}&id=${encodeURIComponent(item.id)}`}
-                            className="btn-four"
-                          >
-                            <i className="bi bi-arrow-up-right"></i>
-                          </Link>
+                            className={styles.cardLink}
+                            aria-label={item.Title}
+                          ><PropertyIcon name="arrow" /></Link>
                         </div>
                       </div>
-                    </div>
+                    </article>
                   </div>
                 ))}
               </div>
