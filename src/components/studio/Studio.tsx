@@ -991,13 +991,7 @@ export default function Studio() {
                         className="lc-button"
                         target="_blank"
                         rel="noopener noreferrer"
-                        href={
-                          (locale === "es"
-                            ? "/listing_details_05"
-                            : "/" + locale + "/property-details") +
-                          "?id=" +
-                          record.id
-                        }
+                        href={(locale === "es" ? "/propiedades/" : "/" + locale + "/properties/") + encodeURIComponent((record.published?.[locale] || record.published?.es || Object.values(record.published || {})[0])?.slug || property.slug)}
                       >
                         Ver propiedad publicada
                       </a>

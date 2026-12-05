@@ -28,13 +28,13 @@ const menu_data: MenuItem[] = [
   {
     id: 2,
     title: "Propiedades",
-    link: "/listing_05",
+    link: "/propiedades",
     has_dropdown: false,
   },
   {
     id: 3,
     title: "Quiénes Somos",
-    link: "/#quienes-somos",
+    link: "/quienes-somos",
     has_dropdown: false,
   },
   {

@@ -8,17 +8,16 @@ import NiceSelect from "@/ui/NiceSelect"
 import UseShortedProperty from "@/hooks/useShortedProperty"
 import DropdownOne from "@/components/search-dropdown/inner-dropdown/DropdownOne"
 import { buildDirectusAssetUrl } from "@/lib/directus"
-import { SiteLocale, getLocalePrefix, localeNumberFormatMap } from "@/types/siteLocale";
+import { SiteLocale, localeNumberFormatMap } from "@/types/siteLocale";
 
 import icon from "@/assets/images/icon/icon_46.svg"
 import { PropertyFeatures, propertyLocation } from "@/components/property/PropertyFeatures"
 import { PropertyIcon } from "@/components/property/PropertyIcon"
 import styles from "@/components/property/property.module.css"
+import type { PublicProperty } from "@/lib/studio/published-properties"
+import { propertyPath } from "@/lib/seo/routes"
 
-const ListingFiveArea = ({ locale = "es" }: { locale?: SiteLocale }) => {
-  const localePrefix = getLocalePrefix(locale)
-  const listViewHref = locale === "es" ? "/listing_06" : `${localePrefix}/properties`
-  const detailsBasePath = locale === "es" ? "/listing_details_05" : `${localePrefix}/property-details`
+const ListingFiveArea = ({ locale = "es", initialProperties }: { locale?: SiteLocale; initialProperties: PublicProperty[] }) => {
   const labelsMap: Record<SiteLocale, {
     showing: string;
     of: string;
@@ -173,9 +172,7 @@ const ListingFiveArea = ({ locale = "es" }: { locale?: SiteLocale }) => {
   } = UseShortedProperty({ itemsPerPage, page })
 
   // === LC Inmobiliaria fetch ===
-  const [datoProps, setDatoProps] = useState<any[]>([])
-  const [datoLoading, setDatoLoading] = useState(false)
-  const [datoError, setDatoError] = useState<string | null>(null)
+  const datoProps = initialProperties
   const [datoOffset, setDatoOffset] = useState(0)
   const [keyword, setKeyword] = useState("")
   const [locationFilter, setLocationFilter] = useState("")
@@ -231,26 +228,6 @@ const ListingFiveArea = ({ locale = "es" }: { locale?: SiteLocale }) => {
       sessionStorage.setItem("search:type", e.target.value)
     }
   }
-
-  useEffect(() => {
-    const fetchDato = async () => {
-      try {
-        setDatoLoading(true)
-        setDatoError(null)
-        const response = await fetch(`/api/directus/properties?locale=${locale}`)
-        if (!response.ok) throw new Error(`HTTP ${response.status}`)
-        const data = await response.json()
-
-        setDatoProps(Array.isArray(data) ? data : [])
-      } catch (err) {
-        setDatoError(err instanceof Error ? err.message : "Error desconocido")
-        setDatoProps([])
-      } finally {
-        setDatoLoading(false)
-      }
-    }
-    fetchDato()
-  }, [locale])
 
   const normalizeText = (value: string) =>
     value
@@ -420,9 +397,17 @@ const ListingFiveArea = ({ locale = "es" }: { locale?: SiteLocale }) => {
     }
   }
 
+  const intro = {
+    es: ["Propiedades en venta y renta", "Casas, terrenos y espacios comerciales. Conoce los precios, las fotos y los detalles de cada propiedad."],
+    en: ["Properties for sale and rent", "Homes, land and commercial spaces. Explore prices, photos and the details of every property."],
+    fr: ["Biens à vendre et à louer", "Maisons, terrains et espaces commerciaux. Découvrez les prix, les photos et les caractéristiques de chaque bien."],
+    it: ["Immobili in vendita e in affitto", "Case, terreni e spazi commerciali. Scopri prezzi, foto e caratteristiche di ogni immobile."],
+    de: ["Immobilien kaufen und mieten", "Häuser, Grundstücke und Gewerbeimmobilien. Entdecken Sie Preise, Fotos und die Eigenschaften jeder Immobilie."],
+  }[locale]
   return (
     <div className="property-listing-six pt-200 xl-pt-150 pb-200 xl-pb-120">
       <div className="container container-large">
+        <header className={styles.catalogueIntro}><h1>{intro[0]}</h1><p>{intro[1]}</p></header>
         <div className="row">
           <div className="col-lg-8">
             <div className="ps-xxl-5">
@@ -455,48 +440,26 @@ const ListingFiveArea = ({ locale = "es" }: { locale?: SiteLocale }) => {
                       placeholder=""
                     />
                   </div>
-                  <Link
-                    href={listViewHref}
-                    className="tran3s layout-change rounded-circle ms-auto ms-sm-3"
-                    data-bs-toggle="tooltip"
-                    title={labels.switchToListView}
-                  >
-                    <i className="fa-regular fa-bars"></i>
-                  </Link>
+
                 </div>
               </div>
 
-              {datoLoading && (
-                <div className="py-5 text-center">
-                  <div className="spinner-border text-primary" role="status">
-                    <span className="visually-hidden">{labels.loading}</span>
-                  </div>
-                  <p className="mt-3 mb-0">{labels.loadingProperties}</p>
-                </div>
-              )}
-
-              {datoError && !datoLoading && (
-                <div className="alert alert-warning">
-                  {`${labels.loadErrorPrefix} (${datoError}). ${labels.loadErrorSuffix}`}
-                </div>
-              )}
-
               <div className="row gx-xxl-5">
                 {datoCurrentItems.map((item: any) => (
-                  <div key={item.id} className="col-md-6 d-flex mb-50 wow fadeInUp" data-wow-delay={item.data_delay_time}>
+                  <div key={item.id} className="col-md-6 d-flex mb-50">
                     <article className={"listing-card-one " + styles.card}>
                       <Link
-                        href={`${detailsBasePath}?slug=${encodeURIComponent(item.Slug || item.id)}&id=${encodeURIComponent(item.id)}`}
+                        href={propertyPath(item.Slug, locale)}
                         className={styles.cardPhoto}
                         aria-label={item.Title}
                       >
-                        <Image src={getDatoImage(item)} alt={item.Title || labels.property} width={900} height={675} unoptimized />
+                        <Image src={getDatoImage(item)} alt={item.Title || labels.property} width={900} height={675} sizes="(max-width: 767px) 100vw, (max-width: 991px) 50vw, 33vw" />
                         <span className={styles.saleTag}>{formatOperationLabel(item.Operation_type?.[0])}</span>
                         <span className={styles.photoCount}><PropertyIcon name="photos" />{new Set([item.Image, ...(item.images || []).map((image: any) => image.directus_files_id?.id)].filter(Boolean)).size}</span>
                       </Link>
                       <div className={styles.cardBody}>
                         <Link
-                          href={`${detailsBasePath}?slug=${encodeURIComponent(item.Slug || item.id)}&id=${encodeURIComponent(item.id)}`}
+                          href={propertyPath(item.Slug, locale)}
                           className={styles.cardTitle}
                         >{item.Title}</Link>
                         <div className={styles.location}><PropertyIcon name="pin" /><span>{propertyLocation([item.Address, item.City, item.State])}</span></div>
@@ -504,7 +467,7 @@ const ListingFiveArea = ({ locale = "es" }: { locale?: SiteLocale }) => {
                         <div className={styles.cardFooter}>
                           <div><strong className={styles.cardPrice}>{formatPrice(item.Price, item.Currency)}</strong><small className={styles.currency}>{item.Currency?.[0] || "MXN"}</small></div>
                           <Link
-                            href={`${detailsBasePath}?slug=${encodeURIComponent(item.Slug || item.id)}&id=${encodeURIComponent(item.id)}`}
+                            href={propertyPath(item.Slug, locale)}
                             className={styles.cardLink}
                             aria-label={item.Title}
                           ><PropertyIcon name="arrow" /></Link>

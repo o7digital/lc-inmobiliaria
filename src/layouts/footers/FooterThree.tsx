@@ -3,7 +3,6 @@ import { CmsText } from "@/components/studio/SiteContent";
 import Image from "next/image"
 import Link from "next/link"
 import { useEffect, useState } from "react"
-import footerLogo from "@/assets/images/logo/logo_06.svg"
 import { SiteLocale, getLocalePrefix } from "@/types/siteLocale";
 
 type FooterThreeProps = {
@@ -31,7 +30,7 @@ const FooterThree = ({ locale = "es" }: FooterThreeProps) => {
 
    const localePrefix = getLocalePrefix(locale);
    const homeHref = localePrefix || "/";
-   const propertiesHref = locale === "es" ? "/listing_06_directus" : `${localePrefix}/properties`;
+   const propertiesHref = locale === "es" ? "/propiedades" : `${localePrefix}/properties`;
    const servicesHref = locale === "es" ? "/servicios" : `${localePrefix}/services`;
    const consultingHref = locale === "es" ? "/consultoria" : `${localePrefix}/consulting`;
    const aboutHref = locale === "es" ? "/quienes-somos" : `${localePrefix}/about-us`;
@@ -247,7 +246,7 @@ const FooterThree = ({ locale = "es" }: FooterThreeProps) => {
                         <div className="footer-intro pe-xxl-5 pe-xl-3">
                            <div className="logo mb-20">
                               <Link href={homeHref}>
-                                 <Image src={footerLogo} alt="LC Inmobiliaria" />
+                                 <Image src="/logo/lc-inmobiliaria.webp" alt="LC Inmobiliaria" width={640} height={458} sizes="160px" style={{ width: 160, height: "auto" }} />
                               </Link>
                            </div>
                            <ul className="style-none d-flex align-items-center social-icon">

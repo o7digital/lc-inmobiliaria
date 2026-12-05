@@ -43,7 +43,7 @@ export function PropertyGallery({ images, title, locale }: { images: GalleryItem
       <div className={styles.gallery} data-single={count < 3}>
         {images.slice(0, count > 2 ? 3 : 1).map((image, index) => (
           <button type="button" key={image.url} className={styles.galleryPhoto} onClick={() => show(index)} aria-label={copy.view + " · " + (index + 1) + " / " + count}>
-            <Image src={image.url} alt={image.alt || title + " · " + (index + 1)} width={index === 0 ? 1200 : 600} height={index === 0 ? 850 : 400} priority={index === 0} unoptimized />
+            <Image src={image.url} alt={image.alt || title + " · " + (index + 1)} width={index === 0 ? 1200 : 600} height={index === 0 ? 850 : 400} priority={index === 0} sizes={index === 0 ? "(max-width: 767px) 100vw, 65vw" : "(max-width: 767px) 50vw, 35vw"} />
           </button>
         ))}
         <button type="button" className={styles.galleryCount} onClick={() => show(0)}><PropertyIcon name="photos" /><span>{copy.view}</span><strong>{count}</strong></button>
@@ -57,12 +57,12 @@ export function PropertyGallery({ images, title, locale }: { images: GalleryItem
           <div className={styles.lightboxHeader}><span>{title}</span><span aria-live="polite">{active + 1} / {count}</span><button type="button" onClick={() => setOpen(false)} aria-label={copy.close} autoFocus><PropertyIcon name="close" /></button></div>
           <div className={styles.lightboxStage}>
             {count > 1 && <button type="button" onClick={() => move(-1)} aria-label={copy.previous}><PropertyIcon name="previous" /></button>}
-            <Image src={images[active].url} alt={images[active].alt || title + " · " + (active + 1)} width={1600} height={1100} unoptimized />
+            <Image src={images[active].url} alt={images[active].alt || title + " · " + (active + 1)} width={1600} height={1100} sizes="100vw" />
             {count > 1 && <button type="button" onClick={() => move(1)} aria-label={copy.next}><PropertyIcon name="next" /></button>}
           </div>
           <div className={styles.thumbnails}>
             {images.map((image, index) => <button key={image.url} type="button" onClick={() => setActive(index)} aria-label={copy.photo + " " + (index + 1)} aria-current={active === index ? "true" : undefined}>
-              <Image src={image.url} alt="" width={100} height={72} unoptimized />
+              <Image src={image.url} alt="" width={100} height={72} sizes="100px" />
             </button>)}
           </div>
         </>}

@@ -1,5 +1,6 @@
 @font-face {
     font-family: 'Gordita';
+    font-display: swap;
     src: url('Gordita-Medium.eot');
     src: local('Gordita Medium'), local('Gordita-Medium'),
         url('Gordita-Medium.eot?#iefix') format('embedded-opentype'),
@@ -12,6 +13,7 @@
 
 @font-face {
     font-family: 'Gordita';
+    font-display: swap;
     src: url('Gordita-Light.eot');
     src: local('Gordita Light'), local('Gordita-Light'),
         url('Gordita-Light.eot?#iefix') format('embedded-opentype'),
@@ -24,6 +26,7 @@
 
 @font-face {
     font-family: 'Gordita';
+    font-display: swap;
     src: url('Gordita-Bold.eot');
     src: local('Gordita Bold'), local('Gordita-Bold'),
         url('Gordita-Bold.eot?#iefix') format('embedded-opentype'),
@@ -36,6 +39,7 @@
 
 @font-face {
     font-family: 'Gordita';
+    font-display: swap;
     src: url('Gordita-MediumItalic.eot');
     src: local('Gordita Medium Italic'), local('Gordita-MediumItalic'),
         url('Gordita-MediumItalic.eot?#iefix') format('embedded-opentype'),
@@ -48,6 +52,7 @@
 
 @font-face {
     font-family: 'Gordita';
+    font-display: swap;
     src: url('Gordita-BoldItalic.eot');
     src: local('Gordita Bold Italic'), local('Gordita-BoldItalic'),
         url('Gordita-BoldItalic.eot?#iefix') format('embedded-opentype'),
@@ -60,6 +65,7 @@
 
 @font-face {
     font-family: 'Gordita';
+    font-display: swap;
     src: url('Gordita-Italic.eot');
     src: local('Gordita Italic'), local('Gordita-Italic'),
         url('Gordita-Italic.eot?#iefix') format('embedded-opentype'),
@@ -72,6 +78,7 @@
 
 @font-face {
     font-family: 'Gordita';
+    font-display: swap;
     src: url('Gordita-Regular.eot');
     src: local('Gordita Regular'), local('Gordita-Regular'),
         url('Gordita-Regular.eot?#iefix') format('embedded-opentype'),
@@ -84,6 +91,7 @@
 
 @font-face {
     font-family: 'Gordita';
+    font-display: swap;
     src: url('Gordita-BlackItalic.eot');
     src: local('Gordita Black Italic'), local('Gordita-BlackItalic'),
         url('Gordita-BlackItalic.eot?#iefix') format('embedded-opentype'),
@@ -96,6 +104,7 @@
 
 @font-face {
     font-family: 'Gordita';
+    font-display: swap;
     src: url('Gordita-Black.eot');
     src: local('Gordita Black'), local('Gordita-Black'),
         url('Gordita-Black.eot?#iefix') format('embedded-opentype'),
@@ -108,6 +117,7 @@
 
 @font-face {
     font-family: 'Gordita';
+    font-display: swap;
     src: url('Gordita-LightItalic.eot');
     src: local('Gordita Light Italic'), local('Gordita-LightItalic'),
         url('Gordita-LightItalic.eot?#iefix') format('embedded-opentype'),

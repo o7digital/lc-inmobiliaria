@@ -1,9 +1,7 @@
+import { pageMetadata } from "@/lib/seo/metadata";
+export const metadata = pageMetadata("home", "it");
 import HomeEight from "@/components/homes/home-eight";
 import Wrapper from "@/layouts/Wrapper";
-
-export const metadata = {
-  title: "LC Inmobiliaria | Immobiliare a Citta del Messico",
-};
 
 const ItalianHomePage = () => {
   return (

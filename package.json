@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "test:studio": "tsx --test cms/model.test.ts",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:seo": "tsx --test cms/seo.test.ts"
   },
   "dependencies": {
     "@emailjs/browser": "^4.1.0",

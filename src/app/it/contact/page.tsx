@@ -1,9 +1,7 @@
+import { pageMetadata } from "@/lib/seo/metadata";
+export const metadata = pageMetadata("contact", "it");
 import Contact from "@/components/inner-pages/contact";
 import Wrapper from "@/layouts/Wrapper";
-
-export const metadata = {
-   title: "Contatto | LC Inmobiliaria",
-};
 
 const ItalianContactPage = () => {
    return (

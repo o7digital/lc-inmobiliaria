@@ -1,4 +1,5 @@
-"use client"
+import { pageMetadata } from "@/lib/seo/metadata";
+export const metadata = pageMetadata("privacy", "es");
 import Link from "next/link"
 import HeaderFive from "@/layouts/headers/HeaderFive"
 import FooterThree from "@/layouts/footers/FooterThree"

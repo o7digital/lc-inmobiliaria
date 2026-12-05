@@ -29,7 +29,7 @@ const Hero = ({ locale = "es" }: { locale?: SiteLocale }) => {
     <div className="hero-banner-eight z-1 pt-250 xl-pt-200 lg-pt-150 md-pt-120 pb-250 xl-pb-150 lg-pb-100 md-pb-80 position-relative overflow-hidden">
       <Slider {...sliderSettings} className="hero-slider-one m0">
         <div className="item m0">
-          <CmsBackground contentKey="home.hero.image-1" className="hero-img" src="/slider/1.png" />
+          <CmsBackground contentKey="home.hero.image-1" priority className="hero-img" src="/slider/1.png" />
         </div>
         <div className="item m0">
           <CmsBackground contentKey="home.hero.image-2" className="hero-img" src="/slider/2.png" />
@@ -42,7 +42,7 @@ const Hero = ({ locale = "es" }: { locale?: SiteLocale }) => {
       <div className="container position-relative z-2">
         <div className="row">
           <div className="col-xl-9 col-lg-10 col-md-10 m-auto">
-            <h1 className="hero-heading text-white text-center wow fadeInUp" style={{ marginTop: "0" }}>
+            <h1 className="hero-heading text-white text-center" style={{ marginTop: "0" }}>
               <style jsx>{`
                 @media (max-width: 767px) {
                   .hero-heading {
@@ -54,8 +54,7 @@ const Hero = ({ locale = "es" }: { locale?: SiteLocale }) => {
             </h1>
 
             <p
-              className="fs-24 text-white text-center pt-35 lg-pt-25 md-pt-20 wow fadeInUp"
-              data-wow-delay="0.1s"
+              className="fs-24 text-white text-center pt-35 lg-pt-25 md-pt-20"
             ><CmsText contentKey={"components.homes.home-eight.Hero.1"}>
               {heroSubtitleMap[locale]}
             </CmsText></p>
@@ -64,7 +63,7 @@ const Hero = ({ locale = "es" }: { locale?: SiteLocale }) => {
 
         <div className="row">
           <div className="col-xxl-10 m-auto">
-            <div className="search-wrapper-one layout-one position-relative wow fadeInUp" data-wow-delay="0.2s">
+            <div className="search-wrapper-one layout-one position-relative">
               <div className="bg-wrapper">
                 <DropdownOne style={true} locale={locale} />
               </div>

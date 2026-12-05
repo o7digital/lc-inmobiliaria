@@ -155,3 +155,7 @@
   .card, .cardPhoto > img, .galleryPhoto img { transition: none; }
   .card:hover, .card:hover .cardPhoto > img, .galleryPhoto:hover img { transform: none; }
 }
+
+.catalogueIntro { max-width: 800px; margin-bottom: 42px; }
+.catalogueIntro h1 { margin: 0 0 14px; color: #12313d; font-family: "EB Garamond", Georgia, serif; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; font-weight: 500; }
+.catalogueIntro p { color: #6c7c80; font-size: 14px; line-height: 1.8; margin: 0; }

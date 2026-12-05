@@ -1,4 +1,5 @@
 import React from 'react';
+import { jsonLd } from '@/lib/seo/property';
 
 interface OrganizationSchemaProps {
   name: string;
@@ -61,6 +62,7 @@ export const OrganizationSchema: React.FC<OrganizationSchemaProps> = ({
   const schema = {
     "@context": "https://schema.org",
     "@type": "RealEstateAgent",
+    "@id": url.replace(/\/$/, "") + "/#agency",
     "name": name,
     "url": url,
     ...(logo && { "logo": logo }),
@@ -83,7 +85,7 @@ export const OrganizationSchema: React.FC<OrganizationSchemaProps> = ({
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: jsonLd(schema) }}
     />
   );
 };
@@ -130,7 +132,7 @@ export const RealEstateListingSchema: React.FC<RealEstateListingSchemaProps> = (
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: jsonLd(schema) }}
     />
   );
 };
@@ -151,7 +153,7 @@ export const BreadcrumbSchema: React.FC<BreadcrumbSchemaProps> = ({ items }) => 
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: jsonLd(schema) }}
     />
   );
 };
@@ -188,7 +190,7 @@ export const AggregateRatingSchema: React.FC<AggregateRatingSchemaProps> = ({
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: jsonLd(schema) }}
     />
   );
 };

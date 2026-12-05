@@ -11,16 +11,16 @@ export const SEO_CONFIG = {
   // Informations de l'organisation
   organization: {
     name: 'LC Inmobiliaria',
-    legalName: 'LC Inmobiliaria S.A. de C.V.', // ⚠️ À MODIFIER
-    description: 'Agencia inmobiliaria líder especializada en venta y renta de propiedades de lujo en México',
-    logo: '/images/logo.png', // ⚠️ À MODIFIER avec le vrai chemin du logo
-    foundingDate: '2020', // ⚠️ À MODIFIER
+    legalName: 'LC Inmobiliaria', // ⚠️ À MODIFIER
+    description: 'Agencia inmobiliaria de venta, renta y asesoría de propiedades residenciales y comerciales en México',
+    logo: '/logo/lc-inmobiliaria.webp', // ⚠️ À MODIFIER avec le vrai chemin du logo
+    foundingDate: '', // ⚠️ À MODIFIER
     
     // Adresse (OPTIONNEL - laisser vide si pas souhaité pour sécurité)
     address: {
       streetAddress: '', // Laisser vide si pas d'adresse publique
-      addressLocality: 'Ciudad de México', // Juste la ville
-      addressRegion: 'CDMX',
+      addressLocality: '', // Juste la ville
+      addressRegion: '',
       postalCode: '', // Optionnel
       addressCountry: 'MX',
     },
@@ -35,7 +35,7 @@ export const SEO_CONFIG = {
     // Réseaux sociaux
     socialMedia: {
       facebook: 'https://www.facebook.com/lcinmobiliaria.mx',
-      instagram: 'https://www.instagram.com/lcinmobiliaria', // ⚠️ À MODIFIER ou supprimer
+      instagram: '', // ⚠️ À MODIFIER ou supprimer
       twitter: '', // ⚠️ Ajouter si applicable
       linkedin: '', // ⚠️ Ajouter si applicable
       youtube: '', // ⚠️ Ajouter si applicable
@@ -56,7 +56,7 @@ export const SEO_CONFIG = {
       'departamentos en renta',
       'propiedades de lujo',
     ],
-    ogImage: '/images/og-image.jpg', // ⚠️ Image Open Graph par défaut (1200x630px recommandé)
+    ogImage: '/og/lc-inmobiliaria.jpg', // ⚠️ Image Open Graph par défaut (1200x630px recommandé)
   },
   
   // Configuration des pages
@@ -82,10 +82,8 @@ export const SEO_CONFIG = {
   // Zones géographiques couvertes
   serviceAreas: [
     'Ciudad de México',
-    'Polanco',
-    'Roma',
-    'Condesa',
-    'Santa Fe',
+    'Estado de México',
+    'Aguascalientes',
     // ⚠️ Ajouter vos zones de service
   ],
   

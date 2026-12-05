@@ -8,7 +8,7 @@ import {
   ComponentProps,
 } from "react";
 import { usePathname } from "next/navigation";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 
 const Content = createContext<Record<string, string>>({});
 export function SiteContent({
@@ -80,31 +80,25 @@ export function CmsImage({
         : {})}
       src={image || props.src}
       data-cms-image={contentKey}
+      data-cms-src={image || (typeof props.src === "string" ? props.src : original?.src)}
     />
   );
 }
-export function CmsPhoto({
-  contentKey,
-  ...props
-}: ComponentProps<"img"> & { contentKey: string }) {
+export function CmsPhoto({ contentKey, ...props }: ComponentProps<"img"> & { contentKey: string }) {
   const image = useImage(contentKey);
-  return (
-    <img {...props} src={image || props.src} data-cms-image={contentKey} />
-  );
+  const src = image || props.src;
+  if (!src) return null;
+  const width = Number(props.width) || (typeof props.style?.width === "number" ? props.style.width : 1200);
+  const height = Number(props.height) || (typeof props.style?.height === "number" ? props.style.height : 800);
+  const { props: optimized } = getImageProps({ src, alt: props.alt || "", width, height, sizes: props.sizes });
+  return <img {...props} {...optimized} data-cms-image={contentKey} data-cms-src={src} />;
 }
-export function CmsBackground({
-  contentKey,
-  src,
-  ...props
-}: ComponentProps<"div"> & { contentKey: string; src: string }) {
+export function CmsBackground({ contentKey, src, priority = false, ...props }: ComponentProps<"div"> & { contentKey: string; src: string; priority?: boolean }) {
   const image = useImage(contentKey);
-  return (
-    <div
-      {...props}
-      data-cms-image={contentKey}
-      style={{ ...props.style, backgroundImage: `url(${image || src})` }}
-    />
-  );
+  return <div {...props} data-cms-image={contentKey} data-cms-src={image || src}>
+    <Image src={image || src} alt="" fill sizes="100vw" priority={priority} data-cms-background style={{ objectFit: "cover", pointerEvents: "none" }} />
+    {props.children}
+  </div>;
 }
 function VisualBridge() {
   const path = usePathname();
@@ -127,9 +121,9 @@ function VisualBridge() {
           key: el.dataset.cmsKey || el.dataset.cmsImage,
           kind: el.dataset.cmsImage ? "image" : "text",
           html: el.dataset.cmsImage
-            ? el instanceof HTMLImageElement
+            ? el.dataset.cmsSrc || (el instanceof HTMLImageElement
               ? el.src
-              : el.style.backgroundImage.replace(/^url\(["']?|["']?\)$/g, "")
+              : el.style.backgroundImage.replace(/^url\(["']?|["']?\)$/g, ""))
             : el.innerHTML,
         });
         const handler = (event: MouseEvent) => {
@@ -170,9 +164,11 @@ function VisualBridge() {
                   el.dataset.cmsImage === d.key &&
                   /^\/api\/studio-media\/[a-f\d-]{36}$/.test(d.html)
                 ) {
-                  if (el instanceof HTMLImageElement) {
-                    el.removeAttribute("srcset");
-                    el.src = d.html;
+                  el.dataset.cmsSrc = d.html;
+                  const target = el instanceof HTMLImageElement ? el : el.querySelector<HTMLImageElement>("img[data-cms-background]");
+                  if (target) {
+                    target.removeAttribute("srcset");
+                    target.src = d.html;
                   } else el.style.backgroundImage = `url(${d.html})`;
                 }
               });

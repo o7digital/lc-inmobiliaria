@@ -27,12 +27,12 @@ const HeaderFive = ({ style, locale = "es" }: { style?: boolean; locale?: SiteLo
                      {/* LOGO */}
                      <div className="logo order-lg-0">
                         <Link href={homeHref} className="d-flex align-items-center">
-                           <Image 
-                              src="/images/logo.png"
-                              alt="LC Inmobiliaria" 
-                              width={140} 
-                              height={40} 
-                              priority 
+                           <Image
+                              src="/logo/lc-inmobiliaria.webp"
+                              alt="LC Inmobiliaria"
+                              width={140}
+                              height={100}
+                              priority
                            />
                         </Link>
                      </div>

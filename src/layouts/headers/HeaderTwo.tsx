@@ -9,7 +9,7 @@ import Offcanvas from "./Menu/Offcanvas"
 import HeaderSearchbar from "./Menu/HeaderSearchbar"
 import { SiteLocale, getLocalePrefix } from "@/types/siteLocale";
 
-const clientLogo = "/logo/LC INMOBILIARIA Imagotipo OFFICIAL 2025.eon.png";
+const clientLogo = "/logo/lc-inmobiliaria.webp";
 
 const HeaderTwo = ({ style_1, style_2, locale = "es" }: { style_1?: boolean; style_2?: boolean; locale?: SiteLocale }) => {
    const { sticky } = UseSticky();
@@ -53,8 +53,9 @@ const HeaderTwo = ({ style_1, style_2, locale = "es" }: { style_1?: boolean; sty
                            <Image
                               src={clientLogo}
                               alt="LC Inmobiliaria"
-                              width={408}
-                              height={144}
+                              width={640}
+                              height={458}
+                              sizes="170px"
                               priority
                               style={{ height: "auto", width: "auto", maxHeight: 121 }}
                            />
@@ -104,7 +105,7 @@ const HeaderTwo = ({ style_1, style_2, locale = "es" }: { style_1?: boolean; sty
             </div>
          </div>
 
-         <Offcanvas offCanvas={offCanvas} setOffCanvas={setOffCanvas} />
+         <Offcanvas locale={locale} offCanvas={offCanvas} setOffCanvas={setOffCanvas} />
          <LoginModal />
          <HeaderSearchbar isSearch={isSearch} setIsSearch={setIsSearch} />
 

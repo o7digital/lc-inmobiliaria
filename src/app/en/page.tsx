@@ -1,9 +1,7 @@
+import { pageMetadata } from "@/lib/seo/metadata";
+export const metadata = pageMetadata("home", "en");
 import HomeEight from "@/components/homes/home-eight";
 import Wrapper from "@/layouts/Wrapper";
-
-export const metadata = {
-  title: "LC Inmobiliaria | Real Estate in Mexico City",
-};
 
 const EnglishHomePage = () => {
   return (

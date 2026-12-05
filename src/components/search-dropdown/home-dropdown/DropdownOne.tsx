@@ -34,7 +34,7 @@ const locations = [
 
 const DropdownOne = ({ style, locale = "es" }: { style?: boolean; locale?: SiteLocale }) => {
    const localePrefix = getLocalePrefix(locale);
-   const searchPath = locale === "es" ? "/listing_05" : `${localePrefix}/properties`;
+   const searchPath = locale === "es" ? "/propiedades" : `${localePrefix}/properties`;
 
    const setSession = (key: string, value: string) => {
       if (typeof window === "undefined") return;

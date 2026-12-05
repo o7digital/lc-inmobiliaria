@@ -10,7 +10,6 @@ import Image from "next/image";
 import { useState } from "react";
 import { SiteLocale } from "@/types/siteLocale";
 
-import logo from "@/assets/images/logo/logo_01.svg";
 
 const NavMenu = ({ locale = "es" }: { locale?: SiteLocale }) => {
     const pathname = usePathname();
@@ -36,7 +35,7 @@ const NavMenu = ({ locale = "es" }: { locale?: SiteLocale }) => {
 
     return (
         <ul className="navbar-nav align-items-lg-center">
-            <li className="d-block d-lg-none"><div className="logo"><Link href={homeHref} className="d-block"><Image src={logo} alt="" /></Link></div></li>
+            <li className="d-block d-lg-none"><div className="logo"><Link href={homeHref} className="d-block"><Image src="/logo/lc-inmobiliaria.webp" alt="LC Inmobiliaria" width={160} height={114} sizes="160px" /></Link></div></li>
             {menuSource.map((menu: any) => (
                 <li key={menu.id} className={`nav-item dropdown ${menu.class_name}`}>
                     <Link href={menu.link} className={`nav-link dropdown-toggle ${pathname === menu.link ? 'active' : ''}

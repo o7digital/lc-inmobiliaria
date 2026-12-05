@@ -1,7 +1,12 @@
+import HeaderTwo from "@/layouts/headers/HeaderTwo";
+import FooterThree from "@/layouts/footers/FooterThree";
+import Wrapper from "@/layouts/Wrapper";
+import { pageMetadata } from "@/lib/seo/metadata";
+export const metadata = pageMetadata("services", "es");
 import { CmsText } from "@/components/studio/SiteContent";
 export default function Servicios() {
   return (
-    <main className="container mx-auto py-16 px-4">
+    <Wrapper><HeaderTwo style_2={true} /><main className="container pt-200 pb-120 px-4">
       <h1 className="text-4xl font-bold mb-8"><CmsText contentKey={"app.servicios.page.1"}>Servicios</CmsText></h1>
 
       <p className="mb-6"><CmsText contentKey={"app.servicios.page.2"}>
@@ -36,6 +41,6 @@ export default function Servicios() {
         Nuestro objetivo es que cada cliente encuentre en nosotros un
         <strong> aliado confiable</strong> para lograr sus metas inmobiliarias.
       </CmsText></p>
-    </main>
+    </main><FooterThree /></Wrapper>
   );
 }

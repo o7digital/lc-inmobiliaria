@@ -1,13 +1,10 @@
-"use client";
-
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
 import HeaderTwo from "@/layouts/headers/HeaderTwo";
 import FooterThree from "@/layouts/footers/FooterThree";
-import { DirectusProperty } from "@/services/directusService";
+import type { PublicProperty } from "@/lib/studio/published-properties";
+import { absoluteUrl, cataloguePath, propertyPath } from "@/lib/seo/routes";
 import { buildDirectusAssetUrl } from "@/lib/directus";
-import { SiteLocale, getLocalePrefix, localeNumberFormatMap } from "@/types/siteLocale";
+import { SiteLocale, localeNumberFormatMap } from "@/types/siteLocale";
 import { PropertyFeatures, PropertyAmenities, propertyLocation } from "@/components/property/PropertyFeatures";
 import { PropertyGallery, GalleryItem } from "@/components/property/PropertyGallery";
 import { PropertyIcon } from "@/components/property/PropertyIcon";
@@ -21,68 +18,27 @@ const labels = {
   de: { loading: "Immobilie wird geladen…", error: "Diese Immobilie konnte nicht geladen werden.", back: "Alle Immobilien", sale: "Zum Verkauf", rent: "Zu vermieten", price: "Kaufpreis", rentPrice: "Mietpreis", request: "Preis auf Anfrage", description: "Entdecken Sie diese Immobilie", amenities: "Details, die den Unterschied machen", contact: "Möchten Sie besichtigen?", contactText: "Sprechen wir über diese Immobilie und vereinbaren eine Besichtigung.", adviser: "Immobilienberatung", whatsapp: "Anfrage über WhatsApp", message: "Hallo, ich interessiere mich für diese Immobilie:" },
 };
 
-type PropertyWithPhotos = DirectusProperty & {
-  Image?: string | { directus_files_id?: { id?: string } };
-  images?: { directus_files_id?: { id?: string } }[];
-};
-
-function getGallery(property: PropertyWithPhotos): GalleryItem[] {
-  const cover = typeof property.Image === "string" ? property.Image : property.Image?.directus_files_id?.id;
+function getGallery(property: PublicProperty): GalleryItem[] {
+  const cover = property.Image;
   const urls = [cover, ...(property.images || []).map(image => image.directus_files_id?.id)].filter((value): value is string => Boolean(value));
   return [...new Set(urls.map(url => buildDirectusAssetUrl(url) || url))].map(url => ({ url }));
 }
 
-export default function ListingDetailsFiveArea({ locale = "es" }: { locale?: SiteLocale }) {
+export default function ListingDetailsFiveArea({ property, locale = "es" }: { property: PublicProperty; locale?: SiteLocale }) {
   const copy = labels[locale];
-  const search = useSearchParams();
-  const slug = search?.get("slug") || "";
-  const id = search?.get("id") || "";
-  const [property, setProperty] = useState<PropertyWithPhotos | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-  const prefix = getLocalePrefix(locale);
-  const cataloguePath = locale === "es" ? "/listing_05" : prefix + "/properties";
-
-  useEffect(() => {
-    const controller = new AbortController();
-    const load = async () => {
-      setLoading(true);
-      setError(false);
-      setProperty(null);
-      try {
-        if (!slug && !id) throw new Error("Missing property");
-        const query = new URLSearchParams({ locale });
-        if (slug) query.set("slug", slug);
-        if (id) query.set("id", id);
-        const response = await fetch("/api/directus/properties?" + query, { signal: controller.signal });
-        if (!response.ok) throw new Error("Property unavailable");
-        setProperty(await response.json());
-      } catch {
-        if (!controller.signal.aborted) setError(true);
-      } finally {
-        if (!controller.signal.aborted) setLoading(false);
-      }
-    };
-    void load();
-    return () => controller.abort();
-  }, [slug, id, locale]);
-
-  const gallery = useMemo(() => property ? getGallery(property) : [], [property]);
+  const catalogueHref = cataloguePath(locale);
+  const gallery = getGallery(property);
   const rental = property?.Operation_type?.[0] === "renta";
   const currency = property?.Currency?.[0] || "MXN";
   const price = property?.Price ? new Intl.NumberFormat(localeNumberFormatMap[locale], { style: "currency", currency, maximumFractionDigits: 0 }).format(Number(property.Price)) : copy.request;
-  const detailsPath = locale === "es" ? "/listing_details_05" : prefix + "/property-details";
-  const whatsapp = "https://wa.me/5215541901756?text=" + encodeURIComponent(copy.message + " " + (property?.Title || "") + " https://lcinmobiliaria.com.mx" + detailsPath + "?id=" + (property?.id || id));
+  const whatsapp = "https://wa.me/5215541901756?text=" + encodeURIComponent(copy.message + " " + property.Title + " " + absoluteUrl(propertyPath(property.Slug, locale)));
 
   return (
     <div className="main-page-wrapper">
       <HeaderTwo style_1={false} style_2={true} locale={locale} />
       <main className={styles.details}>
         <div className={styles.detailContainer}>
-          <Link href={cataloguePath} className={styles.backLink}><PropertyIcon name="previous" />{copy.back}</Link>
-          {loading && <p role="status">{copy.loading}</p>}
-          {error && <p role="alert">{copy.error}</p>}
-          {!loading && !error && property && <>
+          <Link href={catalogueHref} className={styles.backLink}><PropertyIcon name="previous" />{copy.back}</Link>
             <header className={styles.detailHeader}>
               <div>
                 <span className={styles.eyebrow}>{rental ? copy.rent : copy.sale}</span>
@@ -118,7 +74,6 @@ export default function ListingDetailsFiveArea({ locale = "es" }: { locale?: Sit
                 <a className={styles.contactMail} href="mailto:arceml64@hotmail.com"><PropertyIcon name="mail" />arceml64@hotmail.com</a>
               </aside>
             </div>
-          </>}
         </div>
       </main>
       <FooterThree locale={locale} />

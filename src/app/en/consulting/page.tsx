@@ -1,4 +1,5 @@
-"use client"
+import { pageMetadata } from "@/lib/seo/metadata";
+export const metadata = pageMetadata("consulting", "en");
 import { CmsText } from "@/components/studio/SiteContent";
 import HeaderFive from "@/layouts/headers/HeaderFive";
 import FooterThree from "@/layouts/footers/FooterThree";

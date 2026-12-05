@@ -5,6 +5,9 @@ const nextConfig = {
   transpilePackages: ['sanitize-html', 'htmlparser2'],
   experimental: { esmExternals: 'loose' },
   images: {
+    formats: ["image/webp"],
+    deviceSizes: [360, 480, 640, 768, 1024, 1280, 1600, 1920],
+    minimumCacheTTL: 86400,
     remotePatterns: [
       {
         protocol: 'https',

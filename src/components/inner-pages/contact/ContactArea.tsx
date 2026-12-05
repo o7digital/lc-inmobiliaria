@@ -17,7 +17,7 @@ const ContactArea = ({ locale = "es" }: { locale?: SiteLocale }) => {
             <div className="row">
                <div className="col-xxl-8 col-xl-9 col-lg-10 m-auto">
                   <div className="title-one text-center wow fadeInUp mb-50">
-                     <h3><CmsText contentKey="contact.heading">{titleMap[locale]}</CmsText></h3>
+                     <h1 className="fs-36"><CmsText contentKey="contact.heading">{titleMap[locale]}</CmsText></h1>
                   </div>
                   <div className="form-style-one wow fadeInUp">
                      <ContactForm locale={locale} />

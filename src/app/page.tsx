@@ -1,9 +1,7 @@
+import { pageMetadata } from "@/lib/seo/metadata";
+export const metadata = pageMetadata("home", "es");
 import HomeEight from "@/components/homes/home-eight";
 import Wrapper from "@/layouts/Wrapper";
-
-export const metadata = {
-  title: "Homy - Real Estate React Next js Template",
-};
 
 const index = () => {
   return (

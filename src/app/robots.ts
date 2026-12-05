@@ -1,33 +1,5 @@
-import { MetadataRoute } from 'next';
-import SEO_CONFIG from '@/config/seo.config';
-
+import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/seo/routes";
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = SEO_CONFIG.siteUrl;
-
-  return {
-    rules: [
-      {
-        userAgent: '*',
-        allow: '/',
-        disallow: [
-          '/dashboard/',
-          '/studio',
-          '/admin',
-          '/api/',
-          '/private/',
-        ],
-      },
-      {
-        userAgent: 'Googlebot',
-        allow: '/',
-        disallow: [
-          '/dashboard/',
-          '/studio',
-          '/admin',
-          '/api/',
-        ],
-      },
-    ],
-    sitemap: `${baseUrl}/sitemap.xml`,
-  };
+  return { rules: [{ userAgent: "*", allow: ["/", "/api/studio-media/", "/_next/image"], disallow: ["/studio", "/admin", "/dashboard/", "/api/", "/private/"] }], sitemap: SITE_URL + "/sitemap.xml" };
 }
