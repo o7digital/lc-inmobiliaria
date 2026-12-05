@@ -3,6 +3,7 @@ import { CmsText } from "@/components/studio/SiteContent";
 import Image from "next/image"
 import Link from "next/link"
 import { useEffect, useState } from "react"
+import { readCookieConsent, saveCookieConsent } from "@/lib/cookie-consent";
 import { SiteLocale, getLocalePrefix } from "@/types/siteLocale";
 
 type FooterThreeProps = {
@@ -12,19 +13,10 @@ type FooterThreeProps = {
 const FooterThree = ({ locale = "es" }: FooterThreeProps) => {
    const [showCookies, setShowCookies] = useState(false);
    useEffect(() => {
-      try {
-         const choice = localStorage.getItem("lc-cookie-consent");
-         setShowCookies(choice !== "accepted" && choice !== "rejected");
-      } catch {
-         setShowCookies(true);
-      }
+      setShowCookies(readCookieConsent() === null);
    }, []);
    const rememberCookies = (choice: "accepted" | "rejected") => {
-      try {
-         localStorage.setItem("lc-cookie-consent", choice);
-      } catch {
-         // The banner can still close when browser storage is unavailable.
-      }
+      saveCookieConsent(choice);
       setShowCookies(false);
    };
 
@@ -77,11 +69,11 @@ const FooterThree = ({ locale = "es" }: FooterThreeProps) => {
    };
 
    const cookieDescription = {
-      es: "Utilizamos cookies para mejorar su experiencia en nuestro sitio web, analizar el tráfico y personalizar el contenido. Al continuar navegando, acepta nuestro uso de cookies según nuestra",
-      en: "We use cookies to improve your experience, analyze traffic, and personalize content. By continuing to browse, you accept our cookie usage according to our",
-      fr: "Nous utilisons des cookies pour ameliorer votre experience, analyser le trafic et personnaliser le contenu. En continuant, vous acceptez notre utilisation des cookies selon notre",
-      it: "Utilizziamo i cookie per migliorare la tua esperienza, analizzare il traffico e personalizzare i contenuti. Continuando la navigazione, accetti il nostro uso dei cookie secondo la nostra",
-      de: "Wir verwenden Cookies, um Ihr Erlebnis zu verbessern, den Traffic zu analysieren und Inhalte zu personalisieren. Wenn Sie weiter surfen, akzeptieren Sie unsere Cookie-Nutzung gemaess unserer",
+      es: "Puedes aceptar o rechazar las cookies opcionales de análisis y personalización. Consulta nuestra",
+      en: "You can accept or reject optional analytics and personalization cookies. See our",
+      fr: "Vous pouvez accepter ou refuser les cookies facultatifs d’analyse et de personnalisation. Consultez notre",
+      it: "Puoi accettare o rifiutare i cookie facoltativi di analisi e personalizzazione. Consulta la nostra",
+      de: "Sie können optionale Analyse- und Personalisierungs-Cookies akzeptieren oder ablehnen. Lesen Sie unsere",
    }[locale];
 
    const renderFooterCopy = () => {
@@ -281,7 +273,7 @@ const FooterThree = ({ locale = "es" }: FooterThreeProps) => {
                style={{
                   bottom: 0,
                   left: 0,
-                  zIndex: 1040,
+                  zIndex: 10000,
                }}
             >
                <div className="container">

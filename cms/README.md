@@ -54,3 +54,9 @@ npm run build
 Les tests Firefox créent des fiches temporaires, vérifient brouillon/publication/retrait, les fichiers, l'éditeur et le mobile, puis suppriment leurs données. Ils utilisent par défaut `localhost:3007`. Ils écrivent dans le CMS configuré du site local : ne pas les lancer quand ce CMS alimente un site public. Le drapeau explicite est requis ; utiliser un CMS isolé après la mise en production.
 
 La livraison se fait depuis la branche de travail : contrôles, commit limité à la tâche, push, puis `vercel deploy --prod --skip-domain`, vérification et `vercel promote` sur le projet existant. Les fichiers `.env*`, exports, captures et identifiants restent hors de Git.
+
+## Google Tag Manager
+
+Le conteneur public est `GTM-KLPT58B4`. Le composant `GoogleTagManager` du layout initialise `dataLayer`, `gtag('js', …)` et l'événement standard `gtm.js`, puis insère le script asynchrone une seule fois après acceptation du bandeau cookies. Les refus mémorisés ne déclenchent pas son chargement. Le Studio et les aperçus de l'éditeur n'initialisent pas ce conteneur.
+
+Les essais Chrome couvrent acceptation immédiate, refus, visite suivante, navigation sans doublon et stockage indisponible. Le script distant est simulé pour ces tests : le domaine Google Tag Manager est inaccessible depuis l'environnement de test. L'édition et la publication des balises Analytics/Ads restent gérées dans le compte Google Tag Manager.

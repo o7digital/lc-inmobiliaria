@@ -1,5 +1,6 @@
 import "../styles/index.scss";
 import Providers from "@/components/studio/Providers";
+import GoogleTagManager from "@/components/analytics/GoogleTagManager";
 import { publishedContent } from "@/lib/studio/content";
 import { OrganizationSchema } from "@/components/common/JsonLdSchema";
 import SEO_CONFIG, { getSocialMediaUrls } from "@/config/seo.config";
@@ -34,6 +35,7 @@ export default async function RootLayout({
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" />
       </head>
       <body suppressHydrationWarning={true}>
+        <GoogleTagManager />
         <div className="main-page-wrapper">
           <Providers content={content}>{children}</Providers>
         </div>
