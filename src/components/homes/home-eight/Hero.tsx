@@ -48,7 +48,7 @@ const Hero = ({ locale = "es" }: { locale?: SiteLocale }) => {
     <section className={`hero-banner-eight z-1 position-relative overflow-hidden ${styles.hero}`} aria-label={t.gallery} aria-roledescription="carousel">
       <Slider ref={slider} dots={false} arrows={false} slidesToShow={1} slidesToScroll={1} fade autoplay={playing} autoplaySpeed={7000} speed={reducedMotion ? 0 : 1100} pauseOnHover pauseOnFocus afterChange={setCurrent} className="hero-slider-one m0">
         {photos.map((photo, index) => <div className="item m0" key={photo.key}>
-          <CmsBackground contentKey={photo.key} priority={index === 0} className="hero-img" src={photo.src} imagePosition={photo.position} />
+          <CmsBackground contentKey={photo.key} priority={index === 0} className="hero-img" src={photo.src} imagePosition={photo.position} sizes="(max-width: 767px) 1500px, 100vw" />
         </div>)}
       </Slider>
 
