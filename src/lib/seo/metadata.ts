@@ -6,9 +6,9 @@ const copy: Record<SiteLocale, Record<PageKey, [string, string]>> = {
   es: {
     home: ["Agencia inmobiliaria en México", "Encuentra casas, terrenos, oficinas y bodegas en venta o renta. LC Inmobiliaria te acompaña con asesoría personalizada en México."],
     properties: ["Propiedades en venta y renta en México", "Consulta casas, terrenos, oficinas y bodegas de LC Inmobiliaria. Fotos, precios y características de cada propiedad en venta o renta."],
-    about: ["Quiénes somos y nuestra experiencia inmobiliaria", "Conoce a LC Inmobiliaria y a Lourdes Cázares. Más de 20 años de experiencia en bienes raíces y acompañamiento personalizado en México."],
-    services: ["Servicios de venta, renta y asesoría inmobiliaria", "Venta y renta de inmuebles, asesoría y acompañamiento en cada etapa de tu operación inmobiliaria. Conoce los servicios de LC Inmobiliaria."],
-    consulting: ["Consultoría inmobiliaria para inversionistas", "Análisis de mercado, evaluación de terrenos y proyectos, y asesoría para tu inversión inmobiliaria. Conoce la consultoría de LC Inmobiliaria."],
+    about: ["Quiénes somos: inmobiliaria en Naucalpan", "Conoce a LC Inmobiliaria y a Lourdes Cázares, con más de 20 años de experiencia. Atención inmobiliaria en Naucalpan, San Mateo y Echegaray."],
+    services: ["Servicios inmobiliarios en Naucalpan y San Mateo", "Compra, venta y renta de casas, terrenos, oficinas y bodegas. Conoce cómo te acompaña LC Inmobiliaria en Naucalpan, San Mateo y otras zonas."],
+    consulting: ["Consultoría inmobiliaria en Naucalpan", "Orientación sobre mercado, terrenos y proyectos inmobiliarios en Naucalpan y San Mateo. Prepara tus decisiones con la consultoría de LC Inmobiliaria."],
     contact: ["Contacto y citas para visitar propiedades", "Agenda una visita o consulta sobre una propiedad. Contacta a LC Inmobiliaria por teléfono, correo o WhatsApp: +52 55 4190 1756."],
     privacy: ["Aviso de privacidad", "Consulta el aviso de privacidad de LC Inmobiliaria y cómo se tratan los datos que compartes al consultar nuestros servicios inmobiliarios."],
     cookies: ["Política de cookies", "Conoce el uso de cookies en el sitio de LC Inmobiliaria y las opciones disponibles para gestionar tus preferencias."],

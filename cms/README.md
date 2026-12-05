@@ -60,6 +60,8 @@ Variables Vercel : `STUDIO_CMS_URL`, `STUDIO_READ_TOKEN`, `STUDIO_SESSION_SECRET
 
 ## Développement et livraison
 
+La proposition éditoriale espagnole du 5 décembre pour `/quienes-somos`, `/servicios` et `/consultoria` est centralisée dans `src/content/spanishEditorial.ts`. Les champs du Studio utilisent l'espace `editorial.about`, `editorial.services` et `editorial.consulting`. Les textes des six autres langues restent dans leurs pages existantes. Cette première version est destinée à un déploiement d'aperçu : le propriétaire a demandé à valider l'espagnol avant publication. Ne pas promouvoir cette proposition sur le domaine public avant son accord.
+
 ```sh
 npm ci
 npm run test:studio
