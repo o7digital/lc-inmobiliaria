@@ -1,0 +1,35 @@
+.hero { padding-top: clamp(110px, 12vw, 180px); padding-bottom: 150px; background: #203b2e; }
+.hero::before { background: linear-gradient(180deg, #0a1c1426 0%, #0a1c145c 44%, #081610d9 100%); }
+.hero::after { display: none; }
+.hero :global(.hero-img) { margin-top: 0; }
+.heading { margin: 0; font-family: "EB Garamond", Georgia, serif; font-size: clamp(46px, 7.4vw, 108px) !important; font-weight: 500 !important; line-height: 1.06 !important; letter-spacing: .015em; text-shadow: 0 3px 28px #071d1d55; }
+.subtitle { margin: 22px 0 28px; font-size: clamp(17px, 1.7vw, 24px); line-height: 1.65; text-shadow: 0 2px 16px #071d1d66; }
+.hero .footer { left: 50%; bottom: 24px; display: flex; align-items: center; gap: 32px; width: calc(100% - 80px); max-width: 1240px; transform: translateX(-50%); color: #fff; }
+.caption { display: flex; align-items: center; gap: 12px; max-width: 380px; font-size: 11px; line-height: 1.6; letter-spacing: .025em; }
+.captionLine { width: 25px; height: 1px; flex-shrink: 0; background: #e3c795; }
+.controls { display: flex; align-items: center; gap: 7px; }
+.controls button { display: grid; place-items: center; height: 36px; color: #fff; border-radius: 50%; }
+.controls button:focus-visible { outline: 2px solid #e3c795; outline-offset: 3px; }
+.arrow { width: 32px; border: 1px solid #ffffff40; background: #ffffff08; transition: background .2s; }
+.arrow:hover, .pause:hover { background: #ffffff25; }
+.arrow svg { width: 18px; height: 18px; }
+.dots { display: flex; align-items: center; gap: 5px; }
+.dots button { width: 25px; }
+.dots span { width: 19px; height: 2px; background: #ffffff66; transition: background .2s, height .2s; }
+.dots button[aria-current="true"] span { height: 3px; background: #e9d1a7; }
+.count { margin: 0 4px 0 8px; font-size: 10px; font-variant-numeric: tabular-nums; letter-spacing: .08em; }
+.count span { color: #ffffff80; }
+.pause { width: 30px; }
+.pause svg { width: 17px; height: 17px; }
+@media (max-width: 767px) {
+  .hero { padding-top: 182px; padding-bottom: 135px; }
+  .heading { max-width: 540px; margin: 0 auto !important; font-size: clamp(42px, 10.5vw, 68px) !important; }
+  .subtitle { max-width: 310px; margin: 20px auto 26px; }
+  .hero .footer { bottom: 20px; width: calc(100% - 32px); flex-direction: column; align-items: flex-start; gap: 12px; }
+  .hero :global(.input-box-one) { padding-top: 10px; padding-bottom: 10px; }
+  .caption { font-size: 10px; }
+  .captionLine { width: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .controls button, .dots span { transition: none; }
+}

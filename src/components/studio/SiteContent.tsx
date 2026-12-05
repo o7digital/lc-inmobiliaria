@@ -94,10 +94,10 @@ export function CmsPhoto({ contentKey, ...props }: ComponentProps<"img"> & { con
   const { props: optimized } = getImageProps({ src, alt: props.alt || "", width, height, sizes: props.sizes });
   return <img {...props} {...optimized} data-cms-image={contentKey} data-cms-src={src} />;
 }
-export function CmsBackground({ contentKey, src, priority = false, ...props }: ComponentProps<"div"> & { contentKey: string; src: string; priority?: boolean }) {
+export function CmsBackground({ contentKey, src, priority = false, imagePosition = "center", ...props }: ComponentProps<"div"> & { contentKey: string; src: string; priority?: boolean; imagePosition?: string }) {
   const image = useImage(contentKey);
   return <div {...props} data-cms-image={contentKey} data-cms-src={image || src}>
-    <Image src={image || src} alt="" fill sizes="100vw" priority={priority} data-cms-background style={{ objectFit: "cover", pointerEvents: "none" }} />
+    <Image src={image || src} alt="" fill sizes="100vw" priority={priority} data-cms-background style={{ objectFit: "cover", objectPosition: imagePosition, pointerEvents: "none" }} />
     {props.children}
   </div>;
 }
