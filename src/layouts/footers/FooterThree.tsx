@@ -5,6 +5,7 @@ import Link from "next/link"
 import { useEffect, useState } from "react"
 import { readCookieConsent, saveCookieConsent } from "@/lib/cookie-consent";
 import { SiteLocale, getLocalePrefix } from "@/types/siteLocale";
+import FooterKeywords from "./FooterKeywords";
 
 type FooterThreeProps = {
    locale?: SiteLocale;
@@ -257,7 +258,7 @@ const FooterThree = ({ locale = "es" }: FooterThreeProps) => {
 
    return (
       <>
-         <div className="footer-three">
+         <footer className="footer-three">
             <div className="container container-large">
                <div className="bg-wrapper position-relative z-1">
                   <div className="row">
@@ -290,9 +291,10 @@ const FooterThree = ({ locale = "es" }: FooterThreeProps) => {
                      {copyrightMap[locale]}
                   </CmsText></p>
                   {renderFooterCopy()}
+                  <FooterKeywords locale={locale} />
                </div>
             </div>
-         </div>
+         </footer>
 
          {showCookies && (
             <div

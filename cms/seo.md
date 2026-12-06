@@ -18,6 +18,10 @@ Les changements apportés dans le Studio sont lus à la requête suivante. Les m
 
 Les sept langues sont définies dans `src/types/siteLocale.ts` : es, en, fr, it, de, pt et ru. Les chemins publics et les alternances sont centralisés dans `src/lib/seo/routes.ts`. Le middleware transmet la langue de la requête au layout racine ; les documents HTML et l'en-tête `Content-Language` utilisent la même langue dès la réponse du serveur. Le menu conserve le contexte de navigation et privilégie les variantes `hreflang` d'une fiche. Les prix restent dans leur devise d'origine et seuls les formats d'affichage changent.
 
+Le pied de page présente trois lignes de recherches locales dans chaque langue, sous le copyright, suivant la disposition du site Jean Louis David. San Mateo et Naucalpan sont prioritaires, suivis des autres secteurs des annonces et des services. Les textes visibles dans le HTML initial sont centralisés dans `src/lib/seo/footerKeywords.ts` et modifiables dans le Studio via `footer.keywords.local`, `footer.keywords.regions` et `footer.keywords.services`. Ils ne créent pas de pages locales supplémentaires.
+
+Les propositions de contenu espagnol enrichi pour Quiénes somos, Servicios et Consultoría restent dans un aperçu séparé, en attente de validation du propriétaire. Cette livraison du pied de page ne les publie pas.
+
 ## WebP et chargement
 
 Les photos du catalogue, de la galerie, du diaporama et du portrait utilisent l'optimiseur Next.js : encodage WebP pour les navigateurs compatibles, variantes de largeur et cache. Les originaux du CMS sont conservés. Les miniatures ne téléchargent plus systématiquement la photo d'origine entière. La première image du diaporama est prioritaire.
@@ -25,6 +29,8 @@ Les photos du catalogue, de la galerie, du diaporama et du portrait utilisent l'
 Les icônes restent en SVG. Le logo officiel possède une version WebP et une image de partage dédiée. Les fontes locales utilisent `font-display: swap`. L'éditeur visuel conserve l'adresse originale du média dans `data-cms-src`, pour qu'un aperçu ne publie pas une adresse temporaire de l'optimiseur.
 
 `robots.txt` autorise les photos publiques sous `/api/studio-media/` et l'optimiseur, tout en bloquant les API privées et l'administration.
+
+Le contrôle en production du 5 décembre confirme des réponses `200 image/webp` pour le diaporama, des cartes du catalogue, la galerie San Mateo, le portrait et le logo. Le sitemap répond 200 et contient 105 URL avec alternances linguistiques et images. Les résultats détaillés sont conservés dans `~/.local/share/lc-inmobiliaria-studio/footer-keywords-2026-12-05/`.
 
 ## Contrôles
 
